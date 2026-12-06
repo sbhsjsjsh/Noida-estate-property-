@@ -1,5 +1,6 @@
 import type { StaticImageData } from 'next/image';
 import { PROPERTIES, SITE_IMAGES, type PropertyListing } from './properties';
+import { EXPANDED_NOIDA_MARKETS } from './noida-markets-expansion';
 
 export interface NoidaMicroMarket {
   slugPart: string;
@@ -20,6 +21,9 @@ export interface NoidaMicroMarket {
   buyerProfile: string;
   sectorOverview: string;
   reraNote: string;
+  localSocieties?: string;
+  commuteStory?: string;
+  buyerAdvice?: string;
   imageKey: keyof typeof SITE_IMAGES;
   publicImagePath: string;
 }
@@ -65,6 +69,11 @@ export interface ProgrammaticSeoPage {
   intro: string;
   sectorOverview: string;
   reraNote: string;
+  editorialHeading: string;
+  localSocieties: string;
+  commuteStory: string;
+  marketPerspective: string;
+  buyerAdvice: string;
   highlights: string[];
   faqs: { question: string; answer: string }[];
   formInterest: string;
@@ -1355,10 +1364,79 @@ export const LOW_COMPETITION_INTENTS: LowCompetitionIntent[] = [
   },
 ];
 
-// Generate all 500 low-competition SEO pages (25 Noida micro-markets × 20 buyer intents = 500 slugs)
-export const SEO_LANDING_PAGES: ProgrammaticSeoPage[] = NOIDA_MICRO_MARKETS.flatMap((market) =>
+export const ALL_NOIDA_MICRO_MARKETS: NoidaMicroMarket[] = [
+  ...NOIDA_MICRO_MARKETS,
+  ...EXPANDED_NOIDA_MARKETS,
+];
+
+function hashSlug(input: string): number {
+  let hash = 0;
+  for (let i = 0; i < input.length; i += 1) {
+    hash = (hash * 31 + input.charCodeAt(i)) >>> 0;
+  }
+  return hash;
+}
+
+function getEditorialHeading(market: NoidaMicroMarket, intent: LowCompetitionIntent, seed: number): string {
+  const templates = [
+    `What Everyday Life Actually Feels Like in ${market.name}`,
+    `Ground Reality: Living & Buying ${intent.label} in ${market.shortName}`,
+    `Neighborhood Pulse & Daily Commute Around ${market.name}`,
+    `On-the-Ground Perspective for ${market.shortName} Homebuyers`,
+    `Beyond the Brochure: Evaluating ${market.name} in 2026`,
+  ];
+  return templates[seed % templates.length];
+}
+
+function getCommuteStory(market: NoidaMicroMarket, seed: number): string {
+  if (market.commuteStory) return market.commuteStory;
+  const fallbacks = [
+    `Day-to-day movement in ${market.name} stays practical for working families. Residents typically connect via ${market.nearestMetro}, while road commutes toward South Delhi take roughly ${market.dndDriveTime}. Everyday errands, schooling, and healthcare cluster neatly around ${market.landmarks[0]} and ${market.landmarks[1]}.`,
+    `Families who move into ${market.name} usually cite commute predictability as the deciding factor. With ${market.nearestMetro} serving the neighborhood and ${market.dndDriveTime} toward Delhi, weekday schedules stay manageable—while weekend outings center around ${market.landmarks[0]} and nearby dining pockets along ${market.corridor}.`,
+    `Living along ${market.corridor} in ${market.name} balances residential calm with quick metropolitan access. Morning departures benefit from ${market.nearestMetro} and ${market.dndDriveTime}, while future regional connectivity via ${market.jewarDriveTime} adds long-term appeal around ${market.landmarks[0]}.`,
+  ];
+  return fallbacks[seed % fallbacks.length];
+}
+
+function getLocalSocieties(market: NoidaMicroMarket): string {
+  if (market.localSocieties) return market.localSocieties;
+  return `Gated residential towers & low-density enclaves near ${market.landmarks[0]} and ${market.landmarks[1]}`;
+}
+
+function getMarketPerspective(
+  market: NoidaMicroMarket,
+  intent: LowCompetitionIntent,
+  seed: number
+): string {
+  const band = intent.priceMetric(market);
+  const templates = [
+    `Over the past three years, ${market.name} has recorded roughly ${market.appreciation3Yr} capital movement as end-user demand outpaced speculative flipping. For buyers shortlisting ${intent.label.toLowerCase()} in the ${band} range, the strongest value usually sits in well-managed towers with active resident associations and clear Noida Authority sub-lease records.`,
+    `In 2026, pricing across ${market.name} averages ${market.avgRateSqFt} per sq.ft, supported by ${market.rentalYield} gross rental yields from NCR professionals. Whether you are evaluating ${intent.label.toLowerCase()} for personal living or long-term rental continuity, comparing carpet-area efficiency alongside maintenance charges makes a tangible difference over a five-year hold.`,
+    `Unlike speculative fringe pockets, ${market.name} draws consistent inquiries from ${market.buyerProfile.toLowerCase()}. Units in the ${band} bracket tend to hold resale liquidity well—especially corner layouts with clean natural daylight, covered basement parking, and quick reach to ${market.nearestMetro}.`,
+    `Buyers comparing ${market.shortName} with neighboring sectors along ${market.corridor} often notice how strongly micro-location affects resale velocity. Within ${market.name}, properties close to ${market.landmarks[0]} generally command steadier tenant interest (${market.rentalYield} yield) and healthier exit valuations.`,
+  ];
+  return templates[seed % templates.length];
+}
+
+function getBuyerAdvice(
+  market: NoidaMicroMarket,
+  intent: LowCompetitionIntent,
+  seed: number
+): string {
+  if (market.buyerAdvice) return market.buyerAdvice;
+  const templates = [
+    `Visit shortlisted societies in ${market.shortName} at two different hours—once around 9 AM to gauge school and office exit traffic, and once after 7 PM to observe basement parking discipline, lift wait times, and community upkeep before committing a token.`,
+    `When reviewing ${intent.label.toLowerCase()} quotes in ${market.name}, ask for the full all-inclusive sheet rather than headline BSP alone. Factor in floor-rise charges, PLC, club membership, IFMS, and 7% UP stamp duty plus 1% registration so your true budget stays transparent.`,
+    `Before signing an agreement to sell in ${market.name}, speak briefly with the local RWA office to confirm zero pending maintenance arrears, generator backup tariffs, and smooth sub-lease registry turnaround with Noida Authority.`,
+  ];
+  return templates[seed % templates.length];
+}
+
+// Generate all 1,000 low-competition SEO pages (50 Noida micro-markets × 20 buyer intents = 1,000 slugs)
+export const SEO_LANDING_PAGES: ProgrammaticSeoPage[] = ALL_NOIDA_MICRO_MARKETS.flatMap((market) =>
   LOW_COMPETITION_INTENTS.map((intent) => {
     const slug = `${intent.slugPrefix}-${market.slugPart}`;
+    const seed = hashSlug(slug);
     return {
       slug,
       path: `/noida/${slug}`,
@@ -1389,6 +1467,11 @@ export const SEO_LANDING_PAGES: ProgrammaticSeoPage[] = NOIDA_MICRO_MARKETS.flat
       intro: intent.introParagraph(market),
       sectorOverview: market.sectorOverview,
       reraNote: market.reraNote,
+      editorialHeading: getEditorialHeading(market, intent, seed),
+      localSocieties: getLocalSocieties(market),
+      commuteStory: getCommuteStory(market, seed),
+      marketPerspective: getMarketPerspective(market, intent, seed + 1),
+      buyerAdvice: getBuyerAdvice(market, intent, seed + 2),
       highlights: intent.highlights(market),
       faqs: intent.faqs(market),
       formInterest: intent.formInterest,

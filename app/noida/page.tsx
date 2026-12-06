@@ -1,14 +1,17 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { fraunces } from '@/lib/fonts';
-import { SEO_LANDING_PAGES } from '@/lib/data/seo-pages';
+import { ALL_NOIDA_MICRO_MARKETS, SEO_LANDING_PAGES } from '@/lib/data/seo-pages';
 import { buildPageMetadata, getBreadcrumbJsonLd, serializeJsonLd } from '@/lib/seo';
 import SeoDirectoryBrowser, { type SeoDirectoryItem } from '@/components/SeoDirectoryBrowser';
 import LeadCaptureForm from '@/components/LeadCaptureForm';
 
+const TOTAL_GUIDES = SEO_LANDING_PAGES.length.toLocaleString('en-US');
+const TOTAL_SECTORS = ALL_NOIDA_MICRO_MARKETS.length;
+
 export const metadata: Metadata = buildPageMetadata({
-  title: `${SEO_LANDING_PAGES.length} Noida Sector Property Guides, Duplexes & Rates | Noida Estate`,
-  description: `Browse ${SEO_LANDING_PAGES.length} Noida Estate local property guides covering 4 & 5 BHK duplexes, ready-to-move 3 BHK flats, UP-RERA approvals, metro access, and 2026 rates across 25 Noida sectors.`,
+  title: `${TOTAL_GUIDES} Noida Sector Property Guides, Duplexes & Rates | Noida Estate`,
+  description: `Browse ${TOTAL_GUIDES} Noida Estate local property guides covering 4 & 5 BHK duplexes, ready-to-move 3 BHK flats, UP-RERA approvals, metro access, and 2026 rates across ${TOTAL_SECTORS} Noida sectors.`,
   path: '/noida',
   keywords: [
     'Noida Estate property directory',
@@ -59,12 +62,12 @@ export default function NoidaSeoDirectoryPage() {
           <h1
             className={`${fraunces.className} mt-4 max-w-3xl text-balance text-3xl font-semibold tracking-tight text-slate-950 sm:text-5xl`}
           >
-            {SEO_LANDING_PAGES.length} Local Noida Property, Duplex &amp; Sector Price Guides.
+            {TOTAL_GUIDES} Local Noida Property, Duplex &amp; Sector Price Guides.
           </h1>
           <p className="mt-3 max-w-2xl text-base leading-relaxed text-slate-600">
-            Explore Noida Estate’s sector-by-sector intelligence across 25 prime Noida micro-markets—covering
-            4 &amp; 5 BHK duplexes, ready-to-move 3 BHK flats, metro connectivity, rental yields,
-            circle rates, and UP-RERA registry verification.
+            Explore Noida Estate’s sector-by-sector intelligence across {TOTAL_SECTORS} prime Noida
+            micro-markets—covering 4 &amp; 5 BHK duplexes, ready-to-move 3 BHK flats, metro
+            connectivity, rental yields, circle rates, and UP-RERA registry verification.
           </p>
         </div>
       </section>

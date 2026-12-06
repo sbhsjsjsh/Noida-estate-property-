@@ -19,8 +19,13 @@ interface NoidaSeoPageProps {
   params: Promise<{ slug: string }>;
 }
 
+export const dynamicParams = true;
+export const revalidate = 86400;
+
 export async function generateStaticParams() {
-  return SEO_LANDING_PAGES.map((page) => ({ slug: page.slug }));
+  // Pre-render the top 100 flagship slugs at build time; remaining 900 pages
+  // render on-demand with full SSR HTML and 24-hour ISR caching.
+  return SEO_LANDING_PAGES.slice(0, 100).map((page) => ({ slug: page.slug }));
 }
 
 export async function generateMetadata({ params }: NoidaSeoPageProps): Promise<Metadata> {
@@ -237,6 +242,35 @@ export default async function NoidaProgrammaticSeoPage({ params }: NoidaSeoPageP
                 ))}
               </div>
             </div>
+
+            {/* Natural Ground-Reality Editorial Section */}
+            <article className="space-y-4 border-t border-slate-200 pt-8">
+              <p className="text-xs font-medium text-[#0F4C3A]">
+                Noida Estate Ground Report · {page.corridor}
+              </p>
+              <h2 className={`${fraunces.className} text-2xl font-semibold text-slate-950`}>
+                {page.editorialHeading}
+              </h2>
+              <p className="text-sm leading-relaxed text-slate-700">{page.commuteStory}</p>
+              <p className="text-sm leading-relaxed text-slate-700">{page.marketPerspective}</p>
+
+              <div className="grid grid-cols-1 gap-4 pt-2 sm:grid-cols-2">
+                <div className="rounded-xl border border-slate-200 bg-white p-5">
+                  <h3 className="text-xs font-semibold uppercase tracking-wide text-slate-500">
+                    Notable Enclaves &amp; Pockets
+                  </h3>
+                  <p className="mt-2 text-sm leading-relaxed text-slate-800">
+                    {page.localSocieties}
+                  </p>
+                </div>
+                <div className="rounded-xl border border-slate-200 bg-white p-5">
+                  <h3 className="text-xs font-semibold uppercase tracking-wide text-[#0F4C3A]">
+                    Practical Buyer Advice
+                  </h3>
+                  <p className="mt-2 text-sm leading-relaxed text-slate-700">{page.buyerAdvice}</p>
+                </div>
+              </div>
+            </article>
 
             {/* UP-RERA Advisory Note */}
             <div className="rounded-xl border border-slate-200 bg-white p-6">

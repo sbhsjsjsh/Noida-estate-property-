@@ -135,13 +135,17 @@ export default function SeoDirectoryBrowser({ items }: SeoDirectoryBrowserProps)
       </div>
 
       {/* Count & Reset */}
-      <div className="mt-5 flex items-center justify-between text-xs text-slate-500">
+      <div className="mt-5 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
         <span>
           Showing{' '}
           <strong className={`${ibmPlexMono.className} font-semibold text-slate-900 tabular-nums`}>
-            {filtered.length}
+            {filtered.length.toLocaleString('en-US')}
           </strong>{' '}
-          of {items.length} Noida Estate local guides
+          of {items.length.toLocaleString('en-US')} Noida Estate local guides across{' '}
+          <strong className={`${ibmPlexMono.className} font-semibold text-slate-900 tabular-nums`}>
+            {groupedByMarket.length}
+          </strong>{' '}
+          Noida sectors
         </span>
         {(selectedCategory !== 'All Guides' || selectedMarket !== 'All Sectors' || query) && (
           <button
@@ -160,14 +164,15 @@ export default function SeoDirectoryBrowser({ items }: SeoDirectoryBrowserProps)
         <div className="mt-8 rounded-xl border border-slate-200 bg-white p-10 text-center">
           <p className="text-base font-semibold text-slate-900">No matching guides found</p>
           <p className="mt-1.5 text-sm text-slate-600">
-            Clear your filters to browse all {items.length} Noida duplex, apartment, and sector price guides.
+            Clear your filters to browse all {items.length.toLocaleString('en-US')} Noida duplex,
+            apartment, and sector price guides.
           </p>
           <button
             type="button"
             onClick={resetFilters}
             className="mt-5 inline-flex min-h-11 items-center rounded-lg bg-[#0F4C3A] px-5 py-2.5 text-sm font-medium text-white hover:bg-[#0B3B2D]"
           >
-            Show All {items.length} Guides
+            Show All {items.length.toLocaleString('en-US')} Guides
           </button>
         </div>
       ) : (
@@ -194,6 +199,7 @@ export default function SeoDirectoryBrowser({ items }: SeoDirectoryBrowserProps)
                   <Link
                     key={page.slug}
                     href={page.path}
+                    prefetch={false}
                     className="group flex items-center justify-between gap-4 rounded-lg border border-slate-100 bg-[#F8F9FA] px-4 py-3.5 transition-colors hover:border-[#0F4C3A]/35 hover:bg-white"
                   >
                     <div className="min-w-0">
