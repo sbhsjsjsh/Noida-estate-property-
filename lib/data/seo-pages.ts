@@ -1,6 +1,9 @@
 import type { StaticImageData } from 'next/image';
 import { PROPERTIES, SITE_IMAGES, type PropertyListing } from './properties';
 import { EXPANDED_NOIDA_MARKETS } from './noida-markets-expansion';
+import { EXPANDED_LOW_COMPETITION_INTENTS } from './seo-intents-expansion';
+import { BUYER_REQUIREMENT_INTENTS } from './seo-intents-buyer-requirement';
+import { buildIndependentPageKit, type IndependentPageKit } from './seo-independent-content';
 
 export interface NoidaMicroMarket {
   slugPart: string;
@@ -31,7 +34,15 @@ export interface NoidaMicroMarket {
 export interface LowCompetitionIntent {
   id: string;
   slugPrefix: string;
-  category: 'Duplex' | 'Apartment' | 'Penthouse' | 'Investment & RERA' | 'Price Trends';
+  category:
+    | 'Duplex'
+    | 'Apartment'
+    | 'Penthouse'
+    | 'Investment & RERA'
+    | 'Price Trends'
+    | 'Financing & Costs'
+    | 'Lifestyle & Legal'
+    | 'Buyer Consultation';
   label: string;
   formInterest: string;
   h1Template: (m: NoidaMicroMarket) => string;
@@ -1432,9 +1443,23 @@ function getBuyerAdvice(
   return templates[seed % templates.length];
 }
 
-// Generate all 1,000 low-competition SEO pages (50 Noida micro-markets × 20 buyer intents = 1,000 slugs)
+export const ALL_LOW_COMPETITION_INTENTS: LowCompetitionIntent[] = [
+  ...LOW_COMPETITION_INTENTS,
+  ...EXPANDED_LOW_COMPETITION_INTENTS,
+  ...BUYER_REQUIREMENT_INTENTS,
+];
+
+const MARKET_BY_SLUG = new Map<string, NoidaMicroMarket>(
+  ALL_NOIDA_MICRO_MARKETS.map((m) => [m.slugPart, m])
+);
+
+const INTENT_BY_ID = new Map<string, LowCompetitionIntent>(
+  ALL_LOW_COMPETITION_INTENTS.map((i) => [i.id, i])
+);
+
+// Generate all 2,500 low-competition SEO pages (50 Noida micro-markets × 50 buyer intents = 2,500 slugs)
 export const SEO_LANDING_PAGES: ProgrammaticSeoPage[] = ALL_NOIDA_MICRO_MARKETS.flatMap((market) =>
-  LOW_COMPETITION_INTENTS.map((intent) => {
+  ALL_LOW_COMPETITION_INTENTS.map((intent) => {
     const slug = `${intent.slugPrefix}-${market.slugPart}`;
     const seed = hashSlug(slug);
     return {
@@ -1489,6 +1514,12 @@ const SEO_PAGE_MAP = new Map<string, ProgrammaticSeoPage>(
 
 export function getSeoLandingPageBySlug(slug: string): ProgrammaticSeoPage | undefined {
   return SEO_PAGE_MAP.get(slug);
+}
+
+export function getIndependentKitForSeoPage(page: ProgrammaticSeoPage): IndependentPageKit {
+  const market = MARKET_BY_SLUG.get(page.marketSlug) ?? ALL_NOIDA_MICRO_MARKETS[0];
+  const intent = INTENT_BY_ID.get(page.intentId) ?? ALL_LOW_COMPETITION_INTENTS[0];
+  return buildIndependentPageKit(market, intent, ALL_NOIDA_MICRO_MARKETS);
 }
 
 export function getMatchedPropertiesForSeoPage(page: ProgrammaticSeoPage): PropertyListing[] {

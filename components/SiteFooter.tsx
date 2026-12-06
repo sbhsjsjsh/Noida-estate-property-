@@ -26,10 +26,20 @@ export default function SiteFooter() {
             </div>
           </div>
 
-          {/* Property Categories */}
+          {/* Buyer Advisory & Property Categories */}
           <div className="lg:col-span-3">
-            <h2 className="text-sm font-semibold text-white">Residences</h2>
+            <h2 className="text-sm font-semibold text-white">Buyer Consultation</h2>
             <ul className="mt-4 space-y-2.5 text-sm">
+              <li>
+                <Link href="/buy-property-in-noida" className="transition-colors hover:text-white">
+                  Buy Property in Noida
+                </Link>
+              </li>
+              <li>
+                <Link href="/flats-under-1-crore-in-noida" className="transition-colors hover:text-white">
+                  Flats Under 1 Crore in Noida
+                </Link>
+              </li>
               <li>
                 <Link href="/duplex-in-noida" className="transition-colors hover:text-white">
                   Luxury Duplexes in Noida
@@ -41,16 +51,11 @@ export default function SiteFooter() {
                 </Link>
               </li>
               <li>
-                <Link href="/properties" className="transition-colors hover:text-white">
-                  All Verified Listings
-                </Link>
-              </li>
-              <li>
                 <Link
-                  href="/properties/sector-94-skyline-penthouse-duplex"
+                  href="/residential-plots-in-greater-noida"
                   className="transition-colors hover:text-white"
                 >
-                  Sector 94 Duplex Penthouses
+                  Residential Plots in Greater Noida
                 </Link>
               </li>
             </ul>
@@ -94,10 +99,18 @@ export default function SiteFooter() {
               </li>
               <li>
                 <Link
+                  href="/property-in-noida-extension"
+                  className="transition-colors hover:text-white"
+                >
+                  Property in Noida Extension
+                </Link>
+              </li>
+              <li>
+                <Link
                   href="/noida"
                   className="transition-colors hover:text-white"
                 >
-                  All 1,000 Noida Local Guides
+                  All 2,500 Noida Local Guides
                 </Link>
               </li>
             </ul>

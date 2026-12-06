@@ -8,6 +8,7 @@ interface LeadCaptureFormProps {
   mode?: 'buyer' | 'realtor';
   defaultInterest?: string;
   defaultSector?: string;
+  defaultBudget?: string;
   propertyTitle?: string;
   sourcePage: string;
   heading?: string;
@@ -17,34 +18,44 @@ interface LeadCaptureFormProps {
 }
 
 const BUYER_INTERESTS = [
-  '4 BHK / 5 BHK Luxury Duplex',
-  '3 BHK Luxury Apartment',
+  '2 BHK Flat / Apartment',
+  '3 BHK Apartment',
   '4 BHK Luxury Apartment',
+  '4 BHK / 5 BHK Luxury Duplex',
+  'Residential Plot (Greater Noida)',
   'Duplex Penthouse / Sky Villa',
+  'Property Consultation / Advisory',
+  '3 BHK Luxury Apartment',
   'Noida Investment Advisory',
+  'Home Loan & Financing Advisory',
 ];
 
 const SECTORS = [
+  'Noida Extension / Greater Noida West',
   'Sector 150, Noida',
+  'Sector 137, Noida',
   'Sector 128, Noida',
   'Sector 44, Noida',
   'Sector 79, Noida',
   'Sector 94 / Noida Expressway',
-  'Sector 137, Noida',
+  'Greater Noida (Plots & Sectors)',
   'Open to Recommendations',
 ];
 
 const BUDGET_BANDS = [
-  '₹1.5 Cr – ₹2.5 Cr',
-  '₹2.5 Cr – ₹4.0 Cr',
-  '₹4.0 Cr – ₹6.5 Cr',
-  '₹6.5 Cr – ₹10 Cr+',
+  'Under ₹50 Lakhs',
+  '₹50L – ₹1 Cr',
+  '₹1 Cr – ₹2 Cr',
+  '₹2 Cr – ₹4 Cr',
+  '₹4 Cr – ₹6.5 Cr',
+  '₹6.5 Cr+',
 ];
 
 export default function LeadCaptureForm({
   mode = 'buyer',
-  defaultInterest = '4 BHK / 5 BHK Luxury Duplex',
-  defaultSector = 'Sector 150, Noida',
+  defaultInterest = '3 BHK Apartment',
+  defaultSector = 'Open to Recommendations',
+  defaultBudget = '₹1 Cr – ₹2 Cr',
   propertyTitle,
   sourcePage,
   heading,
@@ -55,9 +66,15 @@ export default function LeadCaptureForm({
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
   const [email, setEmail] = useState('');
-  const [interest, setInterest] = useState(defaultInterest);
-  const [sector, setSector] = useState(defaultSector);
-  const [budget, setBudget] = useState(BUDGET_BANDS[1]);
+  const [interest, setInterest] = useState(
+    BUYER_INTERESTS.includes(defaultInterest) ? defaultInterest : BUYER_INTERESTS[0]
+  );
+  const [sector, setSector] = useState(
+    SECTORS.includes(defaultSector) ? defaultSector : 'Open to Recommendations'
+  );
+  const [budget, setBudget] = useState(
+    BUDGET_BANDS.includes(defaultBudget) ? defaultBudget : BUDGET_BANDS[2]
+  );
   const [agencyName, setAgencyName] = useState('');
   const [reraLicense, setReraLicense] = useState('');
   const [notes, setNotes] = useState('');
@@ -148,7 +165,7 @@ export default function LeadCaptureForm({
             <p className="mt-2 text-sm leading-relaxed text-slate-700">
               {mode === 'realtor'
                 ? 'Our Noida Estate partner onboarding team will review your UP-RERA credentials and contact you within 1 business day with sector lead allocation rates.'
-                : `Thank you, ${name}. A dedicated Noida Estate advisor specializing in ${sector} will share the verified RERA floor plan, cost sheet, and site visit confirmation within 15 minutes.`}
+                : `Thank you, ${name}. Your requirement (${interest} · ${budget} · ${sector}) is logged with Noida Estate. Our advisory desk will match verified options through vetted builders, property dealers, and channel partners and reach out shortly.`}
             </p>
             <p className={`${ibmPlexMono.className} mt-4 text-xs font-medium text-slate-600 tabular-nums`}>
               Reference ID: {referenceId}
@@ -158,7 +175,7 @@ export default function LeadCaptureForm({
               onClick={handleReset}
               className="mt-5 inline-flex min-h-11 items-center rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-800 transition-colors hover:bg-slate-50"
             >
-              Submit Another Request
+              Submit Another Requirement
             </button>
           </div>
         </div>
@@ -183,7 +200,7 @@ export default function LeadCaptureForm({
 
       {propertyTitle && (
         <div className="mb-5 border-b border-slate-100 pb-4 text-xs text-slate-600">
-          Requesting verified floor plan &amp; site visit for{' '}
+          Sharing buyer requirement for{' '}
           <span className="font-semibold text-slate-900">{propertyTitle}</span>
         </div>
       )}
@@ -353,7 +370,7 @@ export default function LeadCaptureForm({
               >
                 Estimated Budget
               </label>
-              <div className="mt-1.5 grid grid-cols-2 gap-2 sm:grid-cols-4">
+              <div className="mt-1.5 grid grid-cols-2 gap-2 sm:grid-cols-3">
                 {BUDGET_BANDS.map((band) => (
                   <button
                     key={band}
@@ -379,7 +396,7 @@ export default function LeadCaptureForm({
               htmlFor={`notes-${sourcePage}`}
               className="block text-xs font-medium text-slate-700"
             >
-              Requirements or Preferred Visit Day (Optional)
+              Your Specific Requirements or Timeline (Optional)
             </label>
             <textarea
               id={`notes-${sourcePage}`}
@@ -388,8 +405,8 @@ export default function LeadCaptureForm({
               onChange={(e) => setNotes(e.target.value)}
               placeholder={
                 mode === 'realtor'
-                  ? 'Share your monthly duplex/apartment inventory volume and target buyer segments.'
-                  : 'e.g. Looking for ready-to-move 4 BHK duplex facing golf course, weekend morning visit.'
+                  ? 'Share your monthly buyer capacity, UP-RERA details, and target Noida sectors.'
+                  : 'e.g. Need ready-to-move 3 BHK under ₹1.2 Cr near Aqua Line Metro for family end-use.'
               }
               className="mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#0F4C3A] focus:outline-none focus:ring-2 focus:ring-[#0F4C3A]/15"
             />
@@ -405,7 +422,7 @@ export default function LeadCaptureForm({
         {status === 'submitting' ? (
           <>
             <Loader2 className="h-4 w-4 animate-spin" />
-            <span>Submitting Inquiry...</span>
+            <span>Submitting Requirement...</span>
           </>
         ) : (
           <>
@@ -413,7 +430,7 @@ export default function LeadCaptureForm({
               {ctaLabel ||
                 (mode === 'realtor'
                   ? 'Apply for Noida Lead Partnership'
-                  : 'Request Verified Floor Plan & Visit')}
+                  : 'Submit Property Requirement')}
             </span>
             <ArrowRight className="h-4 w-4" />
           </>
@@ -421,7 +438,8 @@ export default function LeadCaptureForm({
       </button>
 
       <p className="mt-3 text-xs text-slate-500">
-        Zero spam guarantee. Your contact is shared only with your assigned UP-RERA verified advisor.
+        Independent buyer advisory—we do not push owned stock. Your requirement is matched strictly
+        with vetted builders, dealers, and UP-RERA channel partners.
       </p>
     </form>
   );

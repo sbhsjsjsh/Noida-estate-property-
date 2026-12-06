@@ -1,7 +1,9 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { ArrowUpRight } from 'lucide-react';
 import { fraunces } from '@/lib/fonts';
 import { ALL_NOIDA_MICRO_MARKETS, SEO_LANDING_PAGES } from '@/lib/data/seo-pages';
+import { BUYER_REQUIREMENT_GUIDES } from '@/lib/data/buyer-guides';
 import { buildPageMetadata, getBreadcrumbJsonLd, serializeJsonLd } from '@/lib/seo';
 import SeoDirectoryBrowser, { type SeoDirectoryItem } from '@/components/SeoDirectoryBrowser';
 import LeadCaptureForm from '@/components/LeadCaptureForm';
@@ -65,10 +67,39 @@ export default function NoidaSeoDirectoryPage() {
             {TOTAL_GUIDES} Local Noida Property, Duplex &amp; Sector Price Guides.
           </h1>
           <p className="mt-3 max-w-2xl text-base leading-relaxed text-slate-600">
-            Explore Noida Estate’s sector-by-sector intelligence across {TOTAL_SECTORS} prime Noida
-            micro-markets—covering 4 &amp; 5 BHK duplexes, ready-to-move 3 BHK flats, metro
-            connectivity, rental yields, circle rates, and UP-RERA registry verification.
+            Explore Noida Estate’s independent decision guides across {TOTAL_SECTORS} prime Noida
+            micro-markets—covering 4 &amp; 5 BHK duplexes, ready-to-move 3 BHK flats, home loan EMI
+            &amp; zero-GST calculators, society CAM charges, Vastu layouts, and UP-RERA registry
+            verification.
           </p>
+        </div>
+      </section>
+
+      <section className="border-b border-slate-200 bg-[#F8F9FA]">
+        <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+          <div className="max-w-2xl">
+            <p className="text-xs font-medium text-[#0F4C3A]">
+              Zero-Inventory Buyer Consultation · 11 Core Guides
+            </p>
+            <h2 className={`${fraunces.className} mt-1 text-2xl font-semibold text-slate-950`}>
+              Start With Your Budget, BHK, or Corridor Requirement
+            </h2>
+          </div>
+
+          <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            {BUYER_REQUIREMENT_GUIDES.map((guide) => (
+              <Link
+                key={guide.slug}
+                href={guide.path}
+                className="group flex min-h-14 items-center justify-between gap-3 rounded-lg border border-slate-200 bg-white px-4 py-3 transition-colors hover:border-[#0F4C3A]/40"
+              >
+                <span className="text-sm font-medium text-slate-900 group-hover:text-[#0F4C3A]">
+                  {guide.navLabel}
+                </span>
+                <ArrowUpRight className="h-4 w-4 shrink-0 text-slate-400 group-hover:text-[#0F4C3A]" />
+              </Link>
+            ))}
+          </div>
         </div>
       </section>
 

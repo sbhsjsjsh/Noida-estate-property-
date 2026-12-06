@@ -5,6 +5,7 @@ import { fraunces, ibmPlexMono } from '@/lib/fonts';
 import { PROPERTIES, SITE_IMAGES } from '@/lib/data/properties';
 import { SECTORS } from '@/lib/data/sectors';
 import { BLOG_POSTS } from '@/lib/data/blogs';
+import { BUYER_REQUIREMENT_GUIDES } from '@/lib/data/buyer-guides';
 import { getFaqJsonLd, serializeJsonLd } from '@/lib/seo';
 import PropertyBrowser from '@/components/PropertyBrowser';
 import LeadCaptureForm from '@/components/LeadCaptureForm';
@@ -204,7 +205,7 @@ export default function HomePage() {
               href="/noida"
               className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap text-sm font-medium text-[#0F4C3A] hover:text-[#0B3B2D]"
             >
-              <span>Browse All 1,000 Local Guides</span>
+              <span>Browse All 2,500 Local Guides</span>
               <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
@@ -255,6 +256,40 @@ export default function HomePage() {
                 </Link>
               );
             })}
+          </div>
+
+          {/* Dedicated Buyer-Requirement & Budget Consultation Guides */}
+          <div className="mt-12 border-t border-slate-200 pt-10">
+            <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
+              <div>
+                <p className="text-xs font-medium text-[#0F4C3A]">
+                  Independent Buyer Consultation · Zero Owned Inventory
+                </p>
+                <h3 className={`${fraunces.className} mt-1 text-2xl font-semibold text-slate-950`}>
+                  Search by Budget, BHK, or Noida &amp; Greater Noida West Corridor
+                </h3>
+              </div>
+              <Link
+                href="/buy-property-in-noida"
+                className="inline-flex items-center gap-1 text-sm font-medium text-[#0F4C3A] hover:underline"
+              >
+                <span>Start Free Property Consultation</span>
+                <ArrowRight className="h-4 w-4" />
+              </Link>
+            </div>
+
+            <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+              {BUYER_REQUIREMENT_GUIDES.map((guide) => (
+                <Link
+                  key={guide.slug}
+                  href={guide.path}
+                  className="group flex min-h-12 items-center justify-between gap-3 rounded-lg border border-slate-200 bg-[#F8F9FA] px-4 py-3 text-sm font-medium text-slate-900 transition-colors hover:border-[#0F4C3A]/40 hover:bg-white hover:text-[#0F4C3A]"
+                >
+                  <span>{guide.navLabel}</span>
+                  <ArrowUpRight className="h-4 w-4 shrink-0 text-slate-400 transition-colors group-hover:text-[#0F4C3A]" />
+                </Link>
+              ))}
+            </div>
           </div>
         </div>
       </section>
