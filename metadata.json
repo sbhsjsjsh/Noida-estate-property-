@@ -1,0 +1,6 @@
+{
+  "name": "Noida Estate",
+  "description": "SEO-optimized Noida real estate portal for luxury duplexes, 3 & 4 BHK apartments, sector guides, market insights, and verified realtor leads.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
