@@ -97,7 +97,7 @@ export default function SiteFooter() {
                   href="/noida"
                   className="transition-colors hover:text-white"
                 >
-                  All 200 Noida Local Guides
+                  All 500 Noida Local Guides
                 </Link>
               </li>
             </ul>

@@ -306,7 +306,7 @@ export default async function NoidaProgrammaticSeoPage({ params }: NoidaSeoPageP
               Related Noida Estate Local Property Guides
             </h2>
             <Link href="/noida" className="text-xs font-medium text-[#0F4C3A] hover:underline">
-              Explore All 200 Noida Guides →
+              Explore All {SEO_LANDING_PAGES.length} Noida Guides →
             </Link>
           </div>
 

@@ -7,9 +7,8 @@ import SeoDirectoryBrowser, { type SeoDirectoryItem } from '@/components/SeoDire
 import LeadCaptureForm from '@/components/LeadCaptureForm';
 
 export const metadata: Metadata = buildPageMetadata({
-  title: '200+ Noida Sector Property Guides, Duplexes & Rates | Noida Estate',
-  description:
-    'Browse 200 Noida Estate local property guides covering 4 & 5 BHK duplexes, ready-to-move 3 BHK flats, UP-RERA approvals, metro access, and 2026 rates across 20 Noida sectors.',
+  title: `${SEO_LANDING_PAGES.length} Noida Sector Property Guides, Duplexes & Rates | Noida Estate`,
+  description: `Browse ${SEO_LANDING_PAGES.length} Noida Estate local property guides covering 4 & 5 BHK duplexes, ready-to-move 3 BHK flats, UP-RERA approvals, metro access, and 2026 rates across 25 Noida sectors.`,
   path: '/noida',
   keywords: [
     'Noida Estate property directory',
@@ -60,12 +59,12 @@ export default function NoidaSeoDirectoryPage() {
           <h1
             className={`${fraunces.className} mt-4 max-w-3xl text-balance text-3xl font-semibold tracking-tight text-slate-950 sm:text-5xl`}
           >
-            200 Local Noida Property, Duplex &amp; Sector Price Guides.
+            {SEO_LANDING_PAGES.length} Local Noida Property, Duplex &amp; Sector Price Guides.
           </h1>
           <p className="mt-3 max-w-2xl text-base leading-relaxed text-slate-600">
-            Explore Noida Estate’s sector-by-sector intelligence across 20 prime Noida micro-markets—covering
+            Explore Noida Estate’s sector-by-sector intelligence across 25 prime Noida micro-markets—covering
             4 &amp; 5 BHK duplexes, ready-to-move 3 BHK flats, metro connectivity, rental yields,
-            and UP-RERA registry verification.
+            circle rates, and UP-RERA registry verification.
           </p>
         </div>
       </section>

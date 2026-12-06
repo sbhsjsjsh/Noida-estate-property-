@@ -160,14 +160,14 @@ export default function SeoDirectoryBrowser({ items }: SeoDirectoryBrowserProps)
         <div className="mt-8 rounded-xl border border-slate-200 bg-white p-10 text-center">
           <p className="text-base font-semibold text-slate-900">No matching guides found</p>
           <p className="mt-1.5 text-sm text-slate-600">
-            Clear your filters to browse all 200 Noida duplex, apartment, and sector price guides.
+            Clear your filters to browse all {items.length} Noida duplex, apartment, and sector price guides.
           </p>
           <button
             type="button"
             onClick={resetFilters}
             className="mt-5 inline-flex min-h-11 items-center rounded-lg bg-[#0F4C3A] px-5 py-2.5 text-sm font-medium text-white hover:bg-[#0B3B2D]"
           >
-            Show All 200 Guides
+            Show All {items.length} Guides
           </button>
         </div>
       ) : (

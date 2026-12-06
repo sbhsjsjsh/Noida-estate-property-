@@ -535,6 +535,121 @@ export const NOIDA_MICRO_MARKETS: NoidaMicroMarket[] = [
     imageKey: 'apartmentTower',
     publicImagePath: '/images/apartment-tower.jpg',
   },
+  {
+    slugPart: 'sector-74-noida',
+    name: 'Sector 74 Noida',
+    shortName: 'Sector 74',
+    corridor: 'Central Noida 7x Belt',
+    avgRateSqFt: '₹9,100 – ₹11,200',
+    duplexRange: '₹3.50 Cr – ₹4.65 Cr',
+    apt3BhkRange: '₹1.62 Cr – ₹2.15 Cr',
+    apt4BhkRange: '₹2.45 Cr – ₹3.25 Cr',
+    penthouseRange: '₹4.20 Cr – ₹5.50 Cr',
+    rentalYield: '4.1% – 4.6%',
+    appreciation3Yr: '+40%',
+    nearestMetro: 'Sector 50 Aqua Line (6 mins)',
+    dndDriveTime: '18 mins via MP-3 Road',
+    jewarDriveTime: '52 mins via Expressway',
+    landmarks: ['North Eye Retail Hub', 'Sector 50 Metro Station', 'Central Noida Park Belt'],
+    buyerProfile: 'Young IT professionals and rental investors buying value 3 BHK ready societies',
+    sectorOverview:
+      'Sector 74 combines bustling ready-to-move townships with quick access to Sector 50 Metro, daily markets, and competitive entry rates in Central Noida.',
+    reraNote: 'Check individual tower OC status, RWA maintenance dues, and sub-lease registry eligibility.',
+    imageKey: 'apartmentTower',
+    publicImagePath: '/images/apartment-tower.jpg',
+  },
+  {
+    slugPart: 'sector-77-noida',
+    name: 'Sector 77 Noida',
+    shortName: 'Sector 77',
+    corridor: 'Central Noida 7x Prime',
+    avgRateSqFt: '₹10,600 – ₹12,900',
+    duplexRange: '₹4.30 Cr – ₹5.60 Cr',
+    apt3BhkRange: '₹2.10 Cr – ₹2.75 Cr',
+    apt4BhkRange: '₹3.15 Cr – ₹4.05 Cr',
+    penthouseRange: '₹5.30 Cr – ₹6.80 Cr',
+    rentalYield: '3.9% – 4.3%',
+    appreciation3Yr: '+43%',
+    nearestMetro: 'Sector 76 & Sector 50 Metro (5 mins)',
+    dndDriveTime: '18 mins via MP-3 Road',
+    jewarDriveTime: '50 mins via Expressway',
+    landmarks: ['Sector 77 Green Central Plaza', 'Ved Van Park (4 mins)', 'Sector 76 Aqua Metro'],
+    buyerProfile: 'End-use families prioritizing well-managed RWA societies and spacious 3–4 BHK layouts',
+    sectorOverview:
+      'Widely regarded as one of the best-maintained pockets in the Sector 7x cluster, Sector 77 offers lush podium gardens, active clubhouses, and strong resale liquidity.',
+    reraNote: 'Verify clear executed sub-lease deed on resale units and society transfer charges.',
+    imageKey: 'apartmentSuite',
+    publicImagePath: '/images/apartment-living.jpg',
+  },
+  {
+    slugPart: 'sector-134-noida',
+    name: 'Sector 134 Noida',
+    shortName: 'Sector 134',
+    corridor: 'Noida Expressway Mid-Corridor',
+    avgRateSqFt: '₹8,800 – ₹10,900',
+    duplexRange: '₹3.45 Cr – ₹4.60 Cr',
+    apt3BhkRange: '₹1.48 Cr – ₹1.95 Cr',
+    apt4BhkRange: '₹2.30 Cr – ₹2.95 Cr',
+    penthouseRange: '₹4.10 Cr – ₹5.35 Cr',
+    rentalYield: '4.1% – 4.6%',
+    appreciation3Yr: '+44%',
+    nearestMetro: 'Sector 137 Aqua Line (6 mins)',
+    dndDriveTime: '17 mins via Expressway',
+    jewarDriveTime: '45 mins via Yamuna Exp.',
+    landmarks: ['Jaypee Wish Town Greens', 'Step by Step School (7 mins)', 'Expressway IT Spine'],
+    buyerProfile: 'Value Expressway buyers and corporate investors targeting high rental occupancy',
+    sectorOverview:
+      'Positioned right beside Sector 137 and Sector 128 along Noida Expressway, Sector 134 gives buyers accessible pricing with direct proximity to major IT campuses and hospitals.',
+    reraNote: 'Verify tower completion certificate, registry readiness, and bank financing approval.',
+    imageKey: 'noidaCorridor',
+    publicImagePath: '/images/noida-corridor.jpg',
+  },
+  {
+    slugPart: 'sector-142-noida',
+    name: 'Sector 142 Noida',
+    shortName: 'Sector 142',
+    corridor: 'Noida Expressway IT & Metro Core',
+    avgRateSqFt: '₹10,200 – ₹12,800',
+    duplexRange: '₹4.25 Cr – ₹5.65 Cr',
+    apt3BhkRange: '₹1.88 Cr – ₹2.45 Cr',
+    apt4BhkRange: '₹2.85 Cr – ₹3.75 Cr',
+    penthouseRange: '₹5.20 Cr – ₹6.75 Cr',
+    rentalYield: '4.2% – 4.8%',
+    appreciation3Yr: '+48%',
+    nearestMetro: 'Sector 142 Aqua Line Interchange (2 mins)',
+    dndDriveTime: '20 mins via Expressway',
+    jewarDriveTime: '42 mins via Yamuna Exp.',
+    landmarks: ['Advant Navis Business Park', 'Proposed Botanical-142 Metro Link', 'Infosys & KPMG Hub'],
+    buyerProfile: 'Corporate tech leaders and yield-driven investors prioritizing metro interchange growth',
+    sectorOverview:
+      'Home to Advant Navis Business Park and the future Aqua-Blue Line connector toward Botanical Garden, Sector 142 commands one of Noida Expressway’s strongest corporate rental pools.',
+    reraNote: 'Audit UP-RERA registration and commercial-residential buffer zoning before investing.',
+    imageKey: 'noidaCorridor',
+    publicImagePath: '/images/noida-corridor.jpg',
+  },
+  {
+    slugPart: 'sector-151-noida',
+    name: 'Sector 151 Noida',
+    shortName: 'Sector 151',
+    corridor: 'Noida Expressway South Green Belt',
+    avgRateSqFt: '₹8,600 – ₹10,600',
+    duplexRange: '₹3.40 Cr – ₹4.55 Cr',
+    apt3BhkRange: '₹1.42 Cr – ₹1.88 Cr',
+    apt4BhkRange: '₹2.20 Cr – ₹2.90 Cr',
+    penthouseRange: '₹3.95 Cr – ₹5.20 Cr',
+    rentalYield: '3.7% – 4.2%',
+    appreciation3Yr: '+47%',
+    nearestMetro: 'Sector 148 Aqua Line (6 mins)',
+    dndDriveTime: '27 mins via Expressway',
+    jewarDriveTime: '37 mins via Yamuna Exp.',
+    landmarks: ['Sector 150 Sports Green Corridor', 'Sector 148 Metro Station', 'Yamuna Expressway Link'],
+    buyerProfile: 'Long-term growth investors and value buyers priced out of Sector 150',
+    sectorOverview:
+      'Immediately adjacent to Sector 150 at the southern tip of Noida Expressway, Sector 151 offers lower entry rates while sharing direct access to Sector 148 Metro and Jewar Airport.',
+    reraNote: 'Inspect completed tower OC, RWA maintenance stability, and clear Noida Authority dues.',
+    imageKey: 'heroDuplex',
+    publicImagePath: '/images/hero-noida-duplex.jpg',
+  },
 ];
 
 export const LOW_COMPETITION_INTENTS: LowCompetitionIntent[] = [
@@ -888,9 +1003,359 @@ export const LOW_COMPETITION_INTENTS: LowCompetitionIntent[] = [
     ],
     preferredTypes: ['Duplex', 'Apartment'],
   },
+  {
+    id: 'golf-facing-apartments',
+    slugPrefix: 'golf-facing-apartments-in',
+    category: 'Apartment',
+    label: 'Golf & Park Facing Flats',
+    formInterest: '4 BHK Luxury Apartment',
+    h1Template: (m) => `Golf & Park Facing Luxury Apartments in ${m.name}`,
+    metaTitleTemplate: (m) => `Golf & Park Facing Flats in ${m.shortName} Noida | Noida Estate`,
+    metaDescTemplate: (m) =>
+      `Explore sunlit park and golf-facing luxury apartments in ${m.name} (${m.apt4BhkRange}) on Noida Estate. Low-density views, UP-RERA verified units & site tours.`,
+    priceMetric: (m) => m.apt4BhkRange,
+    introParagraph: (m) =>
+      `Green-facing and golf-view residences consistently command a 12–18% resale premium in NCR. Noida Estate curates unobstructed park and fairway-facing stacks in ${m.name} with verified PLC disclosures and direct developer/resale pricing.`,
+    highlights: (m) => [
+      `Permanent green-belt and central park views near ${m.landmarks[0]}`,
+      `Three-side open corner stacks designed for natural cross ventilation`,
+      `Transparent Preferential Location Charge (PLC) breakdown before booking`,
+      `Fast access to ${m.nearestMetro} and ${m.dndDriveTime}`,
+    ],
+    faqs: (m) => [
+      {
+        question: `How much extra PLC applies to park or golf-facing flats in ${m.name}?`,
+        answer: `In ${m.name}, green-facing or golf-view stacks typically carry ₹300–₹750/sq.ft in PLC, which historically recovers rapidly through stronger HNI resale demand.`,
+      },
+      {
+        question: `Which towers offer the best unobstructed views in ${m.shortName}?`,
+        answer: `Mid-to-high floors (12th floor and above) facing north-east or central landscaped greens offer optimal daylight and lower summer heat gain.`,
+      },
+      {
+        question: `Can Noida Estate verify actual balcony sightlines before a visit?`,
+        answer: `Yes. Request a Noida Estate shortlist to inspect actual tower orientation maps and sample floor balcony views before scheduling a site visit.`,
+      },
+    ],
+    preferredTypes: ['Apartment', 'Duplex'],
+  },
+  {
+    id: 'low-density-societies',
+    slugPrefix: 'low-density-societies-in',
+    category: 'Apartment',
+    label: 'Low-Density Societies',
+    formInterest: '4 BHK Luxury Apartment',
+    h1Template: (m) => `Best Low-Density Gated Societies in ${m.name} (2026)`,
+    metaTitleTemplate: (m) => `Low-Density Societies in ${m.shortName} Noida | Noida Estate`,
+    metaDescTemplate: (m) =>
+      `Compare peaceful low-density societies in ${m.name} with Noida Estate. Fewer families per acre, 2–4 flats per floor, faster lifts & UP-RERA verified inventory.`,
+    priceMetric: (m) => m.apt4BhkRange,
+    introParagraph: (m) =>
+      `Discerning Noida families are moving away from overcrowded 1,500-flat townships toward low-density gated societies with 40–65 families per acre. Noida Estate tracks low-density towers in ${m.name} offering high lift-to-apartment ratios and serene open greens.`,
+    highlights: (m) => [
+      `Only 2 to 4 residences per elevator core eliminating peak-hour lift congestion`,
+      `70–80% dedicated open landscaping, walking loops, and vehicle-free podiums`,
+      `Superior clubhouse availability and visitor parking across ${m.shortName}`,
+      `Strong long-term appreciation (${m.appreciation3Yr}) driven by scarcity value`,
+    ],
+    faqs: (m) => [
+      {
+        question: `What qualifies as a true low-density society in ${m.name}?`,
+        answer: `A genuine low-density enclave in ${m.name} typically stays under 60–75 apartments per acre with wide spacing between towers and at least 2 high-speed lifts per 4 flats.`,
+      },
+      {
+        question: `Are maintenance charges higher in low-density societies?`,
+        answer: `Monthly CAM in low-density Noida societies averages ₹5.50–₹7.50/sq.ft—slightly above mass townships—reflecting higher security, landscaping, and concierge standards.`,
+      },
+      {
+        question: `How can I compare low-density options in ${m.shortName}?`,
+        answer: `Submit your budget on Noida Estate to receive a side-by-side density, lift-ratio, and carpet-area comparison sheet.`,
+      },
+    ],
+    preferredTypes: ['Duplex', 'Apartment'],
+  },
+  {
+    id: 'builder-floor-and-duplex',
+    slugPrefix: 'builder-floor-and-duplex-in',
+    category: 'Duplex',
+    label: 'Builder Floor & Duplex',
+    formInterest: '4 BHK / 5 BHK Luxury Duplex',
+    h1Template: (m) => `Luxury Builder Floors & Duplex Residences in ${m.name}`,
+    metaTitleTemplate: (m) => `Builder Floor & Duplex in ${m.shortName} Noida | Noida Estate`,
+    metaDescTemplate: (m) =>
+      `Compare independent-style builder floors and high-rise duplexes in ${m.name} (${m.duplexRange}) on Noida Estate. Verified titles, stilt parking & direct visits.`,
+    priceMetric: (m) => m.duplexRange,
+    introParagraph: (m) =>
+      `Buyers weighing independent builder floors against gated sky duplexes in ${m.name} want generous room proportions, private lobbies, and multiple car parks. Noida Estate compares low-rise floors and double-height tower duplexes across ${m.corridor}.`,
+    highlights: (m) => [
+      `Large carpet ratios with minimal common-area loading compared to standard flats`,
+      `Dedicated stilt or covered basement parking for 2–4 family vehicles`,
+      `Convenient access to ${m.landmarks[0]} and ${m.nearestMetro}`,
+      `Complete UP-RERA and Noida Authority title verification before deposit`,
+    ],
+    faqs: (m) => [
+      {
+        question: `Should I choose a high-rise duplex or independent floor in ${m.name}?`,
+        answer: `High-rise sky duplexes offer 3-tier security, 100% power backup, and clubhouse amenities, whereas independent floors emphasize zero monthly CAM and direct street access.`,
+      },
+      {
+        question: `What is the typical budget for a luxury duplex or floor in ${m.shortName}?`,
+        answer: `Verified large-format duplexes and luxury floors in ${m.name} generally trade between ${m.duplexRange}.`,
+      },
+      {
+        question: `Are bank loans available on builder floors and duplexes in Noida?`,
+        answer: `Yes, provided the building plan is sanctioned by Noida Authority and clear completion/sub-lease documents are in place.`,
+      },
+    ],
+    preferredTypes: ['Duplex', 'Penthouse'],
+  },
+  {
+    id: '3bhk-plus-study-flats',
+    slugPrefix: '3bhk-plus-study-flats-in',
+    category: 'Apartment',
+    label: '3 BHK + Study Flats',
+    formInterest: '3 BHK Luxury Apartment',
+    h1Template: (m) => `3 BHK + Study / Home-Office Flats in ${m.name}`,
+    metaTitleTemplate: (m) => `3 BHK + Study Flats in ${m.shortName} Noida – WFH Layouts | Noida Estate`,
+    metaDescTemplate: (m) =>
+      `Browse spacious 3 BHK + Study apartments in ${m.name} (${m.apt3BhkRange}) with Noida Estate. Dedicated work-from-home room, utility balcony & UP-RERA titles.`,
+    priceMetric: (m) => m.apt3BhkRange,
+    introParagraph: (m) =>
+      `Hybrid work has made 3 BHK + Study layouts the fastest-selling configuration in ${m.name}. Offering a dedicated home office or guest room without jumping to a 4 BHK ticket size, Noida Estate shortlists practical 1,850–2,350 sq.ft layouts near ${m.nearestMetro}.`,
+    highlights: (m) => [
+      `Dedicated 4th study/WFH room plus separate utility balcony for laundry`,
+      `Smart middle-ground ticket size between standard 3 BHK and 4 BHK flats`,
+      `High corporate rental appeal (${m.rentalYield}) among hybrid IT professionals`,
+      `Close to daily retail, schools, and ${m.landmarks[0]}`,
+    ],
+    faqs: (m) => [
+      {
+        question: `What is the typical super area of a 3 BHK + Study flat in ${m.name}?`,
+        answer: `Most 3 BHK + Study apartments in ${m.name} measure between 1,850 sq.ft and 2,350 sq.ft super area, providing an enclosed 8x10 ft study room.`,
+      },
+      {
+        question: `How much does a 3 BHK + Study apartment cost in ${m.shortName}?`,
+        answer: `Depending on tower age and floor height, 3 BHK + Study residences in ${m.name} range around ${m.apt3BhkRange} to the lower end of ${m.apt4BhkRange}.`,
+      },
+      {
+        question: `Can Noida Estate send exact 3 BHK + Study floor plans?`,
+        answer: `Yes. Fill in the quick form on Noida Estate to receive verified dimensioned floor plans and available corner units.`,
+      },
+    ],
+    preferredTypes: ['Apartment'],
+  },
+  {
+    id: 'resale-luxury-flats',
+    slugPrefix: 'resale-luxury-flats-in',
+    category: 'Apartment',
+    label: 'Verified Resale Flats',
+    formInterest: '3 BHK Luxury Apartment',
+    h1Template: (m) => `Verified Resale Luxury Flats & Duplexes in ${m.name}`,
+    metaTitleTemplate: (m) => `Resale Luxury Flats in ${m.shortName} Noida – Clear Title | Noida Estate`,
+    metaDescTemplate: (m) =>
+      `Buy verified resale 3 & 4 BHK flats and duplexes in ${m.name} via Noida Estate. Clear sub-lease registry, zero GST, society NOC verified & direct owner deals.`,
+    priceMetric: (m) => m.avgRateSqFt + ' / sq.ft',
+    introParagraph: (m) =>
+      `In mature pockets like ${m.name}, the finest park-facing floors and corner stacks are only available in the resale market. Noida Estate vets every resale flat for clear title chain, paid Noida Authority dues, and society NOC so your transaction closes smoothly.`,
+    highlights: (m) => [
+      `Zero GST payable on completed resale apartments and duplexes`,
+      `Complete document audit: Original Allotment, Sub-Lease Deed & Society NOC`,
+      `Access to preferred middle-to-high floors long sold out by developers`,
+      `Transparent negotiation benchmarked against 2026 rates (${m.avgRateSqFt})`,
+    ],
+    faqs: (m) => [
+      {
+        question: `What documents must be checked before buying a resale flat in ${m.name}?`,
+        answer: `Verify the registered Tripartite Sub-Lease Deed, seller’s bank loan closure letter (if mortgaged), Noida Authority Transfer Memorandum (TM), and RWA No-Dues Certificate.`,
+      },
+      {
+        question: `How long does Noida Authority resale transfer take in ${m.shortName}?`,
+        answer: `When documents and dues are clear, obtaining Transfer Memorandum (TM) and executing registry typically takes 30 to 45 days.`,
+      },
+      {
+        question: `Does Noida Estate assist with home loan balance transfer on resale deals?`,
+        answer: `Yes. Our partner advisors coordinate directly with SBI, HDFC, and ICICI loan officers for smooth seller-to-buyer disbursement.`,
+      },
+    ],
+    preferredTypes: ['Apartment', 'Duplex'],
+  },
+  {
+    id: 'flats-under-2-crore',
+    slugPrefix: '2bhk-and-3bhk-under-2-crore-in',
+    category: 'Apartment',
+    label: 'Flats Around ₹1.5–2 Cr',
+    formInterest: '3 BHK Luxury Apartment',
+    h1Template: (m) => `Verified 2 & 3 BHK Value Flats Around ₹1.5–2.2 Cr in ${m.name}`,
+    metaTitleTemplate: (m) => `Flats Under ₹2 Crore in ${m.shortName} Noida – RERA Units | Noida Estate`,
+    metaDescTemplate: (m) =>
+      `Shortlist UP-RERA verified 2 & 3 BHK flats near ₹1.5–2.2 Cr in ${m.name} on Noida Estate. Compare carpet area, metro proximity (${m.nearestMetro}) & bank loans.`,
+    priceMetric: (m) => m.apt3BhkRange,
+    introParagraph: (m) =>
+      `Finding a clean-title, metro-accessible residence near the ₹1.5 Cr–₹2.2 Cr sweet spot in Noida requires knowing exact tower layouts and resale pockets. Noida Estate maps high-value 2 BHK + Study and compact 3 BHK options in and around ${m.name}.`,
+    highlights: (m) => [
+      `Efficient carpet-area layouts maximizing bedroom and balcony usability`,
+      `Fast daily access to ${m.nearestMetro} and IT employment hubs`,
+      `High tenant demand delivering ${m.rentalYield} gross annual rental yield`,
+      `Pre-approved home loan eligibility from leading Indian banks`,
+    ],
+    faqs: (m) => [
+      {
+        question: `Are 3 BHK flats available under ₹2 Crore in ${m.name} in 2026?`,
+        answer: `Availability depends on super area and tower grade; compact 3 BHK and spacious 2 BHK + Study units in ${m.name} and adjacent sectors sit closest to the ₹1.5–2.2 Cr bracket.`,
+      },
+      {
+        question: `Which nearby sectors offer more space under ₹2 Crore if ${m.shortName} is above budget?`,
+        answer: `Noida Estate advisors also benchmark adjacent value pockets such as Sector 137, Sector 134, Sector 120, Sector 151, and Noida Extension during your consultation.`,
+      },
+      {
+        question: `Are hidden charges included in Noida Estate cost sheets?`,
+        answer: `Yes. Every cost sheet breaks down basic sale price, parking, club, IFMS, and 8% UP stamp duty & registration upfront.`,
+      },
+    ],
+    preferredTypes: ['Apartment'],
+  },
+  {
+    id: 'family-gated-societies',
+    slugPrefix: 'family-friendly-gated-societies-in',
+    category: 'Apartment',
+    label: 'Family Gated Societies',
+    formInterest: '3 BHK Luxury Apartment',
+    h1Template: (m) => `Best Family-Friendly Gated Societies in ${m.name}`,
+    metaTitleTemplate: (m) => `Family Gated Societies in ${m.shortName} Noida Near Schools | Noida Estate`,
+    metaDescTemplate: (m) =>
+      `Find safe, family-friendly gated societies in ${m.name} near top schools and hospitals with Noida Estate. Vehicle-free podiums, parks, sports clubs & verified flats.`,
+    priceMetric: (m) => m.apt3BhkRange,
+    introParagraph: (m) =>
+      `Families relocating to Noida evaluate far more than interior tiles—they check school bus routes, pediatric hospitals, podium safety for kids, and senior-citizen walking tracks. Noida Estate ranks family-first gated societies across ${m.name}.`,
+    highlights: (m) => [
+      `Vehicle-free central landscaped greens safe for children’s cycling and play`,
+      `Minutes from reputed schools, healthcare, and ${m.landmarks.join(', ')}`,
+      `Active resident communities with sports academies, pools, and indoor creches`,
+      `24x7 biometric entry, visitor verification apps, and full DG power backup`,
+    ],
+    faqs: (m) => [
+      {
+        question: `Why is ${m.name} popular with families moving to Noida?`,
+        answer: `${m.name} offers gated security, wide planned roads, established schools nearby, and quick access via ${m.nearestMetro}.`,
+      },
+      {
+        question: `Do societies in ${m.shortName} have active RWAs and on-site daily retail?`,
+        answer: `Yes. Established societies in ${m.name} feature functioning RWAs, in-campus grocery/pharmacy arcades, and regular community maintenance.`,
+      },
+      {
+        question: `Can Noida Estate arrange back-to-back weekend visits for families?`,
+        answer: `Yes. We organize curated 3-society weekend itineraries in ${m.name} so your family can compare sunlight, noise levels, and clubhouses side by side.`,
+      },
+    ],
+    preferredTypes: ['Apartment', 'Duplex'],
+  },
+  {
+    id: 'new-launch-luxury-projects',
+    slugPrefix: 'new-launch-luxury-projects-in',
+    category: 'Investment & RERA',
+    label: '2026 New Launch Projects',
+    formInterest: '4 BHK / 5 BHK Luxury Duplex',
+    h1Template: (m) => `2026 New Launch Luxury Projects in ${m.name} (UP-RERA)`,
+    metaTitleTemplate: (m) => `New Launch Luxury Projects in ${m.shortName} Noida 2026 | Noida Estate`,
+    metaDescTemplate: (m) =>
+      `Track 2026 UP-RERA new launch luxury apartments and duplexes in ${m.name} on Noida Estate. Early-bird payment plans, floor plans, builder track records & site visits.`,
+    priceMetric: (m) => m.apt4BhkRange,
+    introParagraph: (m) =>
+      `Entering a Grade-A UP-RERA new launch in ${m.name} offers flexible construction-linked payment plans and modern architectural specifications such as VRV cooling, 11–12 ft ceilings, and EV basements. Noida Estate screens only credible developers across ${m.corridor}.`,
+    highlights: (m) => [
+      `Construction-linked 30:30:40 and 40:30:30 payment schedules reducing upfront cash strain`,
+      `Modern high-spec designs: double-height lobbies, triple glazing, and smart locks`,
+      `Strict developer audit verifying past Noida delivery track record & RERA escrow`,
+      `Capital appreciation capture over the 3–4 year construction cycle (${m.appreciation3Yr} sector trend)`,
+    ],
+    faqs: (m) => [
+      {
+        question: `Is it safe to book a new launch project in ${m.name} in 2026?`,
+        answer: `Only book once the official UP-RERA registration ID is live, Noida Authority land allotment is paid up, and the developer has verified completed deliveries in NCR.`,
+      },
+      {
+        question: `Do early-bird new launch buyers get better floor selection?`,
+        answer: `Yes. Launch-window allotments give first pick on corner park-facing stacks and upper-level duplexes before subsequent price revisions.`,
+      },
+      {
+        question: `How do I get pre-launch RERA brochures for ${m.shortName}?`,
+        answer: `Register your requirement on Noida Estate to receive verified RERA registration details, payment schedules, and official launch brochures.`,
+      },
+    ],
+    preferredTypes: ['Duplex', 'Penthouse', 'Apartment'],
+  },
+  {
+    id: 'sky-villa-and-duplex-villa',
+    slugPrefix: 'duplex-villa-and-sky-villa-in',
+    category: 'Penthouse',
+    label: 'Sky Villas & Duplexes',
+    formInterest: 'Duplex Penthouse / Sky Villa',
+    h1Template: (m) => `Luxury Sky Villas & Duplex Residences in ${m.name}`,
+    metaTitleTemplate: (m) => `Sky Villas & Duplex Villas in ${m.shortName} Noida | Noida Estate`,
+    metaDescTemplate: (m) =>
+      `Discover ultra-luxury sky villas and duplex villas in ${m.name} (${m.penthouseRange}) with Noida Estate. Private decks, plunge terraces, RERA titles & private tours.`,
+    priceMetric: (m) => m.penthouseRange,
+    introParagraph: (m) =>
+      `Sky villas in ${m.name} deliver the expansive scale of an independent bungalow suspended high above Noida’s green canopy. With private lift foyers, wraparound terrace gardens, and 4,500–6,500 sq.ft floor plates, Noida Estate unlocks verified ultra-luxury units.`,
+    highlights: (m) => [
+      `Biometric private elevator opening directly into a grand double-height foyer`,
+      `Expansive sky-deck entertaining terrace with landscaped planter beds`,
+      `Separate domestic staff quarters and dual wet/dry modular kitchen layouts`,
+      `Prestigious ${m.corridor} address with ${m.dndDriveTime} to South Delhi`,
+    ],
+    faqs: (m) => [
+      {
+        question: `What is the difference between a sky villa and a regular duplex in ${m.name}?`,
+        answer: `A sky villa combines double-height duplex living with an oversized private landscaped deck or plunge terrace, typically exceeding 4,800 sq.ft with private elevator access.`,
+      },
+      {
+        question: `What budget is required for a sky villa in ${m.shortName}?`,
+        answer: `Ultra-luxury sky villas and duplex penthouses in ${m.name} are priced around ${m.penthouseRange} depending on terrace size and views.`,
+      },
+      {
+        question: `Are private inspections available for sky villas through Noida Estate?`,
+        answer: `Yes. Our luxury advisory desk arranges private, by-appointment walkthroughs with complete RERA and cost-sheet documentation.`,
+      },
+    ],
+    preferredTypes: ['Penthouse', 'Duplex'],
+  },
+  {
+    id: 'circle-rate-stamp-duty',
+    slugPrefix: 'circle-rate-and-stamp-duty-in',
+    category: 'Price Trends',
+    label: 'Circle Rate & Stamp Duty',
+    formInterest: 'Noida Investment Advisory',
+    h1Template: (m) => `${m.name} Circle Rate, Stamp Duty & Registry Cost (2026)`,
+    metaTitleTemplate: (m) => `${m.shortName} Noida Circle Rate & Stamp Duty 2026 | Noida Estate`,
+    metaDescTemplate: (m) =>
+      `Calculate 2026 circle rate, 7% UP stamp duty, 1% registration fee, and Noida Authority transfer costs in ${m.name} with Noida Estate before property registry.`,
+    priceMetric: (m) => '7% Stamp + 1% Reg',
+    introParagraph: (m) =>
+      `Budgeting accurately for statutory registry charges avoids last-minute closing surprises. In ${m.name} (Gautam Buddh Nagar), buyers pay stamp duty on the higher of circle rate or sale consideration—plus 1% registration fee. Noida Estate outlines 2026 costs and market benchmarks (${m.avgRateSqFt}/sq.ft).`,
+    highlights: (m) => [
+      `UP Stamp Duty: 7% on consideration/circle rate (₹10,000 rebate for female co-owners on initial slab)`,
+      `Registration Fee: 1% of property value payable via IGRS UP e-Challan`,
+      `2026 actual market rates in ${m.shortName}: ${m.avgRateSqFt} per sq.ft`,
+      `Additional resale checks: Noida Authority Transfer Memorandum (TM) & RWA NOC`,
+    ],
+    faqs: (m) => [
+      {
+        question: `How much total registry cost should I budget in ${m.name}?`,
+        answer: `Plan for roughly 8% of the registered agreement value (7% UP stamp duty + 1% registration fee), plus nominal advocate/e-stamp filing charges.`,
+      },
+      {
+        question: `Is stamp duty calculated on circle rate or market rate in ${m.shortName}?`,
+        answer: `Under Uttar Pradesh Stamp Act rules, stamp duty is assessed on whichever value is higher between the notified Gautam Buddh Nagar circle rate and your actual sale deed price.`,
+      },
+      {
+        question: `Can Noida Estate prepare a full all-inclusive closing cost sheet?`,
+        answer: `Yes. Share your target unit size on Noida Estate to receive a line-by-line cost sheet covering BSP, PLC, GST (if under-construction), and exact UP stamp duty.`,
+      },
+    ],
+    preferredTypes: ['Apartment', 'Duplex'],
+  },
 ];
 
-// Generate all 200 low-competition SEO pages (20 Noida micro-markets × 10 buyer intents = 200 slugs)
+// Generate all 500 low-competition SEO pages (25 Noida micro-markets × 20 buyer intents = 500 slugs)
 export const SEO_LANDING_PAGES: ProgrammaticSeoPage[] = NOIDA_MICRO_MARKETS.flatMap((market) =>
   LOW_COMPETITION_INTENTS.map((intent) => {
     const slug = `${intent.slugPrefix}-${market.slugPart}`;
