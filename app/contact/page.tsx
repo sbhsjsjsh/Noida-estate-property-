@@ -2,15 +2,21 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { MapPin, Phone, Mail, Clock } from 'lucide-react';
 import { fraunces, ibmPlexMono } from '@/lib/fonts';
-import { getBreadcrumbJsonLd, serializeJsonLd } from '@/lib/seo';
+import { buildPageMetadata, getBreadcrumbJsonLd, serializeJsonLd } from '@/lib/seo';
 import LeadCaptureForm from '@/components/LeadCaptureForm';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: 'Contact Noida Estate – Book a Noida Duplex or Apartment Site Visit',
   description:
     'Contact Noida Estate’s Sector 142 advisory desk to book guided site visits, request UP-RERA verified floor plans, or inquire about Noida realtor partnerships.',
-  alternates: { canonical: '/contact' },
-};
+  path: '/contact',
+  keywords: [
+    'contact Noida Estate',
+    'book Noida property site visit',
+    'Noida real estate advisor Sector 142',
+  ],
+  image: '/images/apartment-living.jpg',
+});
 
 export default function ContactPage() {
   const breadcrumbJsonLd = getBreadcrumbJsonLd([

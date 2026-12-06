@@ -6,7 +6,7 @@ import { Check } from 'lucide-react';
 import { fraunces, ibmPlexMono } from '@/lib/fonts';
 import { SECTORS, getSectorBySlug } from '@/lib/data/sectors';
 import { PROPERTIES } from '@/lib/data/properties';
-import { getBreadcrumbJsonLd, getFaqJsonLd, serializeJsonLd } from '@/lib/seo';
+import { buildPageMetadata, getBreadcrumbJsonLd, getFaqJsonLd, serializeJsonLd } from '@/lib/seo';
 import PropertyCard from '@/components/PropertyCard';
 import LeadCaptureForm from '@/components/LeadCaptureForm';
 import FaqAccordion from '@/components/FaqAccordion';
@@ -23,19 +23,22 @@ export async function generateMetadata({ params }: SectorPageProps): Promise<Met
   const { slug } = await params;
   const sector = getSectorBySlug(slug);
   if (!sector) {
-    return { title: 'Sector Not Found' };
+    return { title: 'Sector Not Found', robots: { index: false, follow: false } };
   }
 
-  return {
+  return buildPageMetadata({
     title: sector.seoTitle,
     description: sector.seoDescription,
-    alternates: { canonical: `/sectors/${sector.slug}` },
-    openGraph: {
-      title: sector.seoTitle,
-      description: sector.seoDescription,
-      images: [{ url: sector.publicImagePath, width: 1200, height: 675, alt: sector.imageAlt }],
-    },
-  };
+    path: `/sectors/${sector.slug}`,
+    keywords: [
+      sector.name,
+      `${sector.name} duplex`,
+      `${sector.name} apartments`,
+      `${sector.name} property rates 2026`,
+    ],
+    image: sector.publicImagePath,
+    imageAlt: sector.imageAlt,
+  });
 }
 
 export default async function SectorGuidePage({ params }: SectorPageProps) {

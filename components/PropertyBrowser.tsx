@@ -8,6 +8,7 @@ import PropertyCard from './PropertyCard';
 interface PropertyBrowserProps {
   properties: PropertyListing[];
   initialCategory?: 'All' | PropertyCategory;
+  initialQuery?: string;
   showSearch?: boolean;
 }
 
@@ -23,12 +24,13 @@ const BUDGET_OPTIONS = [
 export default function PropertyBrowser({
   properties,
   initialCategory = 'All',
+  initialQuery = '',
   showSearch = true,
 }: PropertyBrowserProps) {
   const [selectedCategory, setSelectedCategory] = useState<'All' | PropertyCategory>(initialCategory);
   const [selectedSector, setSelectedSector] = useState<string>('All Sectors');
   const [maxBudget, setMaxBudget] = useState<number>(99);
-  const [query, setQuery] = useState<string>('');
+  const [query, setQuery] = useState<string>(initialQuery);
 
   const sectors = useMemo(() => {
     const unique = Array.from(new Set(properties.map((p) => p.sector)));

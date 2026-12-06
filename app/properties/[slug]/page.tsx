@@ -5,7 +5,13 @@ import { notFound } from 'next/navigation';
 import { Check, MapPin, ShieldCheck } from 'lucide-react';
 import { fraunces, ibmPlexMono } from '@/lib/fonts';
 import { PROPERTIES, getPropertyBySlug } from '@/lib/data/properties';
-import { getBreadcrumbJsonLd, getFaqJsonLd, getSiteUrl, serializeJsonLd } from '@/lib/seo';
+import {
+  buildPageMetadata,
+  getBreadcrumbJsonLd,
+  getFaqJsonLd,
+  getSiteUrl,
+  serializeJsonLd,
+} from '@/lib/seo';
 import LeadCaptureForm from '@/components/LeadCaptureForm';
 import EmiCalculator from '@/components/EmiCalculator';
 import FaqAccordion from '@/components/FaqAccordion';
@@ -23,20 +29,23 @@ export async function generateMetadata({ params }: PropertyPageProps): Promise<M
   const { slug } = await params;
   const property = getPropertyBySlug(slug);
   if (!property) {
-    return { title: 'Property Not Found' };
+    return { title: 'Property Not Found', robots: { index: false, follow: false } };
   }
 
-  return {
+  return buildPageMetadata({
     title: property.seoTitle,
     description: property.seoDescription,
-    alternates: { canonical: `/properties/${property.slug}` },
-    openGraph: {
-      title: property.seoTitle,
-      description: property.seoDescription,
-      type: 'website',
-      images: [{ url: property.publicImagePath, width: 1200, height: 900, alt: property.imageAlt }],
-    },
-  };
+    path: `/properties/${property.slug}`,
+    keywords: [
+      property.title,
+      property.configuration,
+      property.sector,
+      `${property.type} in Noida`,
+      property.reraId,
+    ],
+    image: property.publicImagePath,
+    imageAlt: property.imageAlt,
+  });
 }
 
 export default async function PropertyDetailPage({ params }: PropertyPageProps) {

@@ -1,42 +1,83 @@
 import type { MetadataRoute } from 'next';
-import { getSiteUrl } from '@/lib/seo';
+import { buildAbsoluteUrl, getSiteUrl } from '@/lib/seo';
 import { PROPERTIES } from '@/lib/data/properties';
 import { SECTORS } from '@/lib/data/sectors';
 import { BLOG_POSTS } from '@/lib/data/blogs';
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const siteUrl = getSiteUrl();
-  const now = new Date();
+  const lastUpdated = new Date();
 
   const staticRoutes: MetadataRoute.Sitemap = [
-    { url: `${siteUrl}/`, lastModified: now, changeFrequency: 'daily', priority: 1.0 },
-    { url: `${siteUrl}/duplex-in-noida`, lastModified: now, changeFrequency: 'weekly', priority: 0.95 },
-    { url: `${siteUrl}/apartments-in-noida`, lastModified: now, changeFrequency: 'weekly', priority: 0.95 },
-    { url: `${siteUrl}/properties`, lastModified: now, changeFrequency: 'daily', priority: 0.9 },
-    { url: `${siteUrl}/blog`, lastModified: now, changeFrequency: 'weekly', priority: 0.9 },
-    { url: `${siteUrl}/for-realtors`, lastModified: now, changeFrequency: 'monthly', priority: 0.85 },
-    { url: `${siteUrl}/contact`, lastModified: now, changeFrequency: 'monthly', priority: 0.8 },
+    {
+      url: buildAbsoluteUrl('/'),
+      lastModified: lastUpdated,
+      changeFrequency: 'daily',
+      priority: 1.0,
+      images: [`${siteUrl}/images/hero-noida-duplex.jpg`],
+    },
+    {
+      url: buildAbsoluteUrl('/duplex-in-noida'),
+      lastModified: lastUpdated,
+      changeFrequency: 'weekly',
+      priority: 0.95,
+      images: [`${siteUrl}/images/duplex-interior.jpg`],
+    },
+    {
+      url: buildAbsoluteUrl('/apartments-in-noida'),
+      lastModified: lastUpdated,
+      changeFrequency: 'weekly',
+      priority: 0.95,
+      images: [`${siteUrl}/images/apartment-tower.jpg`],
+    },
+    {
+      url: buildAbsoluteUrl('/properties'),
+      lastModified: lastUpdated,
+      changeFrequency: 'daily',
+      priority: 0.9,
+    },
+    {
+      url: buildAbsoluteUrl('/blog'),
+      lastModified: lastUpdated,
+      changeFrequency: 'weekly',
+      priority: 0.9,
+    },
+    {
+      url: buildAbsoluteUrl('/for-realtors'),
+      lastModified: lastUpdated,
+      changeFrequency: 'monthly',
+      priority: 0.85,
+    },
+    {
+      url: buildAbsoluteUrl('/contact'),
+      lastModified: lastUpdated,
+      changeFrequency: 'monthly',
+      priority: 0.8,
+    },
   ];
 
   const propertyRoutes: MetadataRoute.Sitemap = PROPERTIES.map((property) => ({
-    url: `${siteUrl}/properties/${property.slug}`,
-    lastModified: now,
+    url: buildAbsoluteUrl(`/properties/${property.slug}`),
+    lastModified: lastUpdated,
     changeFrequency: 'weekly',
     priority: 0.85,
+    images: [`${siteUrl}${property.publicImagePath}`],
   }));
 
   const sectorRoutes: MetadataRoute.Sitemap = SECTORS.map((sector) => ({
-    url: `${siteUrl}/sectors/${sector.slug}`,
-    lastModified: now,
+    url: buildAbsoluteUrl(`/sectors/${sector.slug}`),
+    lastModified: lastUpdated,
     changeFrequency: 'monthly',
     priority: 0.85,
+    images: [`${siteUrl}${sector.publicImagePath}`],
   }));
 
   const blogRoutes: MetadataRoute.Sitemap = BLOG_POSTS.map((post) => ({
-    url: `${siteUrl}/blog/${post.slug}`,
+    url: buildAbsoluteUrl(`/blog/${post.slug}`),
     lastModified: new Date(post.publishedIso),
     changeFrequency: 'monthly',
     priority: 0.8,
+    images: [`${siteUrl}${post.publicImagePath}`],
   }));
 
   return [...staticRoutes, ...propertyRoutes, ...sectorRoutes, ...blogRoutes];

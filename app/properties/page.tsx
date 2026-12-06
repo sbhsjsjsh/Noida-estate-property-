@@ -2,18 +2,31 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { fraunces } from '@/lib/fonts';
 import { PROPERTIES } from '@/lib/data/properties';
-import { getBreadcrumbJsonLd, serializeJsonLd } from '@/lib/seo';
+import { buildPageMetadata, getBreadcrumbJsonLd, serializeJsonLd } from '@/lib/seo';
 import PropertyBrowser from '@/components/PropertyBrowser';
 import LeadCaptureForm from '@/components/LeadCaptureForm';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: 'Verified Noida Properties – Duplexes, 3 & 4 BHK Apartments & Penthouses',
   description:
     'Browse all UP-RERA verified residential properties in Noida. Filter by duplex, 3 BHK flat, 4 BHK luxury apartment, sector, and budget to book direct site visits.',
-  alternates: { canonical: '/properties' },
-};
+  path: '/properties',
+  keywords: [
+    'Noida property listings',
+    'UP-RERA verified flats Noida',
+    'duplex and apartments in Noida',
+  ],
+  image: '/images/hero-noida-duplex.jpg',
+});
 
-export default function PropertiesPage() {
+interface PropertiesPageProps {
+  searchParams: Promise<{ q?: string }>;
+}
+
+export default async function PropertiesPage({ searchParams }: PropertiesPageProps) {
+  const { q } = await searchParams;
+  const initialQuery = typeof q === 'string' ? q.slice(0, 80) : '';
+
   const breadcrumbJsonLd = getBreadcrumbJsonLd([
     { name: 'Home', path: '/' },
     { name: 'Properties', path: '/properties' },
@@ -49,7 +62,7 @@ export default function PropertiesPage() {
       </section>
 
       <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-        <PropertyBrowser properties={PROPERTIES} showSearch={true} />
+        <PropertyBrowser properties={PROPERTIES} initialQuery={initialQuery} showSearch={true} />
       </section>
 
       <section className="border-t border-slate-200 bg-white">

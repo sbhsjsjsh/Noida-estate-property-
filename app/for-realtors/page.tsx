@@ -2,15 +2,21 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import { fraunces, ibmPlexMono } from '@/lib/fonts';
-import { getBreadcrumbJsonLd, serializeJsonLd } from '@/lib/seo';
+import { buildPageMetadata, getBreadcrumbJsonLd, serializeJsonLd } from '@/lib/seo';
 import LeadCaptureForm from '@/components/LeadCaptureForm';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: 'For Noida Realtors – Organic Duplex & Apartment Buyer Leads',
   description:
     'Partner with Noida Estate to receive exclusive, budget-verified organic buyer leads for 4 & 5 BHK duplexes and luxury apartments across Noida sectors.',
-  alternates: { canonical: '/for-realtors' },
-};
+  path: '/for-realtors',
+  keywords: [
+    'Noida real estate leads',
+    'realtor lead generation Noida',
+    'luxury property buyer leads Noida',
+  ],
+  image: '/images/hero-noida-duplex.jpg',
+});
 
 const PARTNER_PILLARS = [
   {

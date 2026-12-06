@@ -6,7 +6,13 @@ import { ArrowLeft, Check } from 'lucide-react';
 import { fraunces, ibmPlexMono } from '@/lib/fonts';
 import { BLOG_POSTS, getBlogBySlug } from '@/lib/data/blogs';
 import { PROPERTIES } from '@/lib/data/properties';
-import { getBreadcrumbJsonLd, getFaqJsonLd, getSiteUrl, serializeJsonLd } from '@/lib/seo';
+import {
+  buildPageMetadata,
+  getBreadcrumbJsonLd,
+  getFaqJsonLd,
+  getSiteUrl,
+  serializeJsonLd,
+} from '@/lib/seo';
 import LeadCaptureForm from '@/components/LeadCaptureForm';
 import PropertyCard from '@/components/PropertyCard';
 import FaqAccordion from '@/components/FaqAccordion';
@@ -23,29 +29,20 @@ export async function generateMetadata({ params }: BlogArticleProps): Promise<Me
   const { slug } = await params;
   const post = getBlogBySlug(slug);
   if (!post) {
-    return { title: 'Article Not Found' };
+    return { title: 'Article Not Found', robots: { index: false, follow: false } };
   }
 
-  return {
+  return buildPageMetadata({
     title: post.seoTitle,
     description: post.seoDescription,
+    path: `/blog/${post.slug}`,
     keywords: post.targetKeywords,
-    alternates: { canonical: `/blog/${post.slug}` },
-    openGraph: {
-      type: 'article',
-      publishedTime: post.publishedIso,
-      authors: [post.author],
-      title: post.seoTitle,
-      description: post.seoDescription,
-      images: [{ url: post.publicImagePath, width: 1200, height: 900, alt: post.imageAlt }],
-    },
-    twitter: {
-      card: 'summary_large_image',
-      title: post.seoTitle,
-      description: post.seoDescription,
-      images: [post.publicImagePath],
-    },
-  };
+    image: post.publicImagePath,
+    imageAlt: post.imageAlt,
+    type: 'article',
+    publishedTime: post.publishedIso,
+    authors: [post.author],
+  });
 }
 
 export default async function BlogArticlePage({ params }: BlogArticleProps) {

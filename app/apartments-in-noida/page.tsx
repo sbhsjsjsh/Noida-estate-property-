@@ -4,24 +4,26 @@ import Image from 'next/image';
 import { ArrowRight } from 'lucide-react';
 import { fraunces, ibmPlexMono } from '@/lib/fonts';
 import { getApartmentInventory, SITE_IMAGES } from '@/lib/data/properties';
-import { getBreadcrumbJsonLd, getFaqJsonLd, serializeJsonLd } from '@/lib/seo';
+import { buildPageMetadata, getBreadcrumbJsonLd, getFaqJsonLd, serializeJsonLd } from '@/lib/seo';
 import PropertyCard from '@/components/PropertyCard';
 import LeadCaptureForm from '@/components/LeadCaptureForm';
 import EmiCalculator from '@/components/EmiCalculator';
 import FaqAccordion from '@/components/FaqAccordion';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: 'Apartments in Noida (2026) – Ready-to-Move 3 BHK & 4 BHK Flats',
   description:
     'Buy UP-RERA verified 3 BHK and 4 BHK luxury apartments in Noida across Sector 44, Sector 79, Sector 137 & Noida Expressway. Zero GST OC-ready options with site visits.',
-  alternates: { canonical: '/apartments-in-noida' },
-  openGraph: {
-    title: '3 BHK & 4 BHK Luxury Apartments in Noida | Noida Estate',
-    description:
-      'Verified ready-to-move 3 BHK & 4 BHK apartments in Sector 44, Sector 79, and Sector 137 Noida with metro connectivity and transparent pricing.',
-    images: [{ url: '/images/apartment-tower.jpg', width: 1200, height: 900 }],
-  },
-};
+  path: '/apartments-in-noida',
+  keywords: [
+    'apartments in Noida',
+    'ready to move 3 BHK flats Noida',
+    '4 BHK luxury apartments Sector 44 Noida',
+    'Sector 79 and Sector 137 Noida flats',
+  ],
+  image: '/images/apartment-tower.jpg',
+  imageAlt: 'Contemporary luxury 3 BHK and 4 BHK residential apartment towers in Noida',
+});
 
 const APARTMENT_BENCHMARKS = [
   {

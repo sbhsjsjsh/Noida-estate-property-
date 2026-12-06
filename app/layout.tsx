@@ -1,7 +1,14 @@
 import type { Metadata } from 'next';
 import './globals.css';
 import { plusJakartaSans } from '@/lib/fonts';
-import { getRealEstateAgentJsonLd, getSiteUrl, serializeJsonLd } from '@/lib/seo';
+import {
+  buildAbsoluteUrl,
+  getRealEstateAgentJsonLd,
+  getSiteUrl,
+  getWebsiteJsonLd,
+  serializeJsonLd,
+  SITE_NAME,
+} from '@/lib/seo';
 import SiteHeader from '@/components/SiteHeader';
 import SiteFooter from '@/components/SiteFooter';
 
@@ -9,6 +16,11 @@ const siteUrl = getSiteUrl();
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
+  applicationName: SITE_NAME,
+  category: 'Real Estate',
+  authors: [{ name: SITE_NAME, url: `${siteUrl}/` }],
+  creator: SITE_NAME,
+  publisher: SITE_NAME,
   title: {
     default: 'Noida Estate – Luxury Duplexes, Apartments & Noida Real Estate Advisory',
     template: '%s | Noida Estate',
@@ -28,19 +40,19 @@ export const metadata: Metadata = {
     'Noida Expressway property',
   ],
   alternates: {
-    canonical: '/',
+    canonical: buildAbsoluteUrl('/'),
   },
   openGraph: {
     type: 'website',
     locale: 'en_IN',
-    url: siteUrl,
-    siteName: 'Noida Estate',
+    url: buildAbsoluteUrl('/'),
+    siteName: SITE_NAME,
     title: 'Noida Estate – Luxury Duplexes, Apartments & Noida Real Estate Advisory',
     description:
       'Verified Noida duplexes, 3 & 4 BHK apartments, sector guides, and direct RERA site visits across Sector 150, Sector 128, Sector 44 & Noida Expressway.',
     images: [
       {
-        url: '/images/hero-noida-duplex.jpg',
+        url: `${siteUrl}/images/hero-noida-duplex.jpg`,
         width: 1200,
         height: 675,
         alt: 'Noida Estate luxury duplex residences overlooking green golf fairways',
@@ -52,16 +64,24 @@ export const metadata: Metadata = {
     title: 'Noida Estate – Luxury Duplexes & Apartments in Noida',
     description:
       'Explore UP-RERA verified duplexes, 3 & 4 BHK apartments, and sector market guides in Noida. Book a direct site visit today.',
-    images: ['/images/hero-noida-duplex.jpg'],
+    images: [`${siteUrl}/images/hero-noida-duplex.jpg`],
   },
   robots: {
     index: true,
     follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      'max-image-preview': 'large',
+      'max-snippet': -1,
+      'max-video-preview': -1,
+    },
   },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   const orgJsonLd = getRealEstateAgentJsonLd();
+  const websiteJsonLd = getWebsiteJsonLd();
 
   return (
     <html lang="en" className="scroll-smooth">
@@ -69,6 +89,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         suppressHydrationWarning
         className={`${plusJakartaSans.className} min-h-screen bg-[#F8F9FA] text-slate-900 antialiased selection:bg-[#0F4C3A] selection:text-white`}
       >
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: serializeJsonLd(websiteJsonLd) }}
+        />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: serializeJsonLd(orgJsonLd) }}

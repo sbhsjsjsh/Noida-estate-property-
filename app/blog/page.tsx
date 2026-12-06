@@ -2,16 +2,24 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { fraunces } from '@/lib/fonts';
 import { BLOG_POSTS } from '@/lib/data/blogs';
-import { getBreadcrumbJsonLd, serializeJsonLd } from '@/lib/seo';
+import { buildPageMetadata, getBreadcrumbJsonLd, serializeJsonLd } from '@/lib/seo';
 import BlogBrowser from '@/components/BlogBrowser';
 import LeadCaptureForm from '@/components/LeadCaptureForm';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: 'Noida Real Estate Blog – Duplex Guides, Sector Comparisons & UP-RERA Tips',
   description:
     'Read data-backed Noida property guides covering 4 & 5 BHK duplexes, Sector 150 vs Sector 128 comparisons, Jewar Airport price trends, and UP-RERA checklists.',
-  alternates: { canonical: '/blog' },
-};
+  path: '/blog',
+  keywords: [
+    'Noida real estate blog',
+    'buying duplex in Noida guide',
+    'UP-RERA checklist Noida',
+    'Noida Expressway property trends',
+  ],
+  image: '/images/noida-corridor.jpg',
+  imageAlt: 'Noida Expressway green residential district and modern apartment skyline',
+});
 
 export default function BlogIndexPage() {
   const breadcrumbJsonLd = getBreadcrumbJsonLd([

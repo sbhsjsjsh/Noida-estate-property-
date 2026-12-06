@@ -4,24 +4,26 @@ import Image from 'next/image';
 import { ArrowRight } from 'lucide-react';
 import { fraunces, ibmPlexMono } from '@/lib/fonts';
 import { getDuplexInventory, SITE_IMAGES } from '@/lib/data/properties';
-import { getBreadcrumbJsonLd, getFaqJsonLd, serializeJsonLd } from '@/lib/seo';
+import { buildPageMetadata, getBreadcrumbJsonLd, getFaqJsonLd, serializeJsonLd } from '@/lib/seo';
 import PropertyCard from '@/components/PropertyCard';
 import LeadCaptureForm from '@/components/LeadCaptureForm';
 import EmiCalculator from '@/components/EmiCalculator';
 import FaqAccordion from '@/components/FaqAccordion';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: 'Luxury Duplex in Noida (2026) – 4 BHK & 5 BHK Sky Duplexes',
   description:
     'Explore UP-RERA verified 4 BHK and 5 BHK duplex apartments in Noida across Sector 150, Sector 128, and Sector 94. Compare carpet area, pricing, and book a site visit.',
-  alternates: { canonical: '/duplex-in-noida' },
-  openGraph: {
-    title: 'Luxury Duplex in Noida – 4 BHK & 5 BHK Sky Duplexes | Noida Estate',
-    description:
-      'Compare double-height duplex residences in Sector 150, Sector 128, and Sector 94 Noida with verified RERA IDs and direct site visit scheduling.',
-    images: [{ url: '/images/duplex-interior.jpg', width: 1200, height: 900 }],
-  },
-};
+  path: '/duplex-in-noida',
+  keywords: [
+    'duplex in Noida',
+    '4 BHK duplex in Sector 150 Noida',
+    '5 BHK duplex Sector 128 Noida',
+    'luxury duplex apartments Noida Expressway',
+  ],
+  image: '/images/duplex-interior.jpg',
+  imageAlt: 'Double-height luxury 4 BHK duplex living room in Noida',
+});
 
 const DUPLEX_PRICE_MATRIX = [
   {
