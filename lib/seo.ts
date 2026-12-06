@@ -70,8 +70,12 @@ export function buildPageMetadata({
     ],
   };
 
+  const resolvedTitle = title.toLowerCase().includes(SITE_NAME.toLowerCase())
+    ? { absolute: title }
+    : title;
+
   return {
-    title,
+    title: resolvedTitle,
     description,
     keywords,
     alternates: {

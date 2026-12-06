@@ -187,17 +187,26 @@ export default function HomePage() {
       {/* 3. NOIDA MICRO-MARKET INTELLIGENCE — Asymmetric Bento Grid */}
       <section className="border-y border-slate-200 bg-white">
         <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-18 lg:px-8">
-          <div className="max-w-2xl">
-            <p className="text-xs font-medium text-[#0F4C3A]">Sector Research</p>
-            <h2
-              className={`${fraunces.className} mt-2 text-balance text-3xl font-semibold tracking-tight text-slate-950 sm:text-4xl`}
+          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+            <div className="max-w-2xl">
+              <p className="text-xs font-medium text-[#0F4C3A]">Sector Research</p>
+              <h2
+                className={`${fraunces.className} mt-2 text-balance text-3xl font-semibold tracking-tight text-slate-950 sm:text-4xl`}
+              >
+                Compare Noida’s Top Residential Micro-Markets
+              </h2>
+              <p className="mt-3 text-sm leading-relaxed text-slate-600">
+                In-depth 2026 pricing per sq.ft, metro &amp; expressway connectivity, and duplex vs.
+                apartment availability across Noida’s fastest-appreciating corridors.
+              </p>
+            </div>
+            <Link
+              href="/noida"
+              className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap text-sm font-medium text-[#0F4C3A] hover:text-[#0B3B2D]"
             >
-              Compare Noida’s Top Residential Micro-Markets
-            </h2>
-            <p className="mt-3 text-sm leading-relaxed text-slate-600">
-              In-depth 2026 pricing per sq.ft, metro &amp; expressway connectivity, and duplex vs.
-              apartment availability across Noida’s fastest-appreciating corridors.
-            </p>
+              <span>Browse All 200 Local Guides</span>
+              <ArrowRight className="h-4 w-4" />
+            </Link>
           </div>
 
           <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-12">

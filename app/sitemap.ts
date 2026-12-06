@@ -3,6 +3,7 @@ import { buildAbsoluteUrl, getSiteUrl } from '@/lib/seo';
 import { PROPERTIES } from '@/lib/data/properties';
 import { SECTORS } from '@/lib/data/sectors';
 import { BLOG_POSTS } from '@/lib/data/blogs';
+import { SEO_LANDING_PAGES } from '@/lib/data/seo-pages';
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const siteUrl = getSiteUrl();
@@ -35,6 +36,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: lastUpdated,
       changeFrequency: 'daily',
       priority: 0.9,
+    },
+    {
+      url: buildAbsoluteUrl('/noida'),
+      lastModified: lastUpdated,
+      changeFrequency: 'weekly',
+      priority: 0.9,
+      images: [`${siteUrl}/images/noida-corridor.jpg`],
     },
     {
       url: buildAbsoluteUrl('/blog'),
@@ -80,5 +88,19 @@ export default function sitemap(): MetadataRoute.Sitemap {
     images: [`${siteUrl}${post.publicImagePath}`],
   }));
 
-  return [...staticRoutes, ...propertyRoutes, ...sectorRoutes, ...blogRoutes];
+  const programmaticSeoRoutes: MetadataRoute.Sitemap = SEO_LANDING_PAGES.map((page) => ({
+    url: buildAbsoluteUrl(page.path),
+    lastModified: lastUpdated,
+    changeFrequency: 'monthly',
+    priority: 0.78,
+    images: [`${siteUrl}${page.publicImagePath}`],
+  }));
+
+  return [
+    ...staticRoutes,
+    ...propertyRoutes,
+    ...sectorRoutes,
+    ...blogRoutes,
+    ...programmaticSeoRoutes,
+  ];
 }

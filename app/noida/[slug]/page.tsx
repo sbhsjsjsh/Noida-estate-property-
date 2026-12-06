@@ -1,0 +1,339 @@
+import type { Metadata } from 'next';
+import Link from 'next/link';
+import Image from 'next/image';
+import { notFound } from 'next/navigation';
+import { ArrowUpRight, Check, MapPin } from 'lucide-react';
+import { fraunces, ibmPlexMono } from '@/lib/fonts';
+import {
+  SEO_LANDING_PAGES,
+  getSeoLandingPageBySlug,
+  getMatchedPropertiesForSeoPage,
+  getRelatedSeoPages,
+} from '@/lib/data/seo-pages';
+import { buildPageMetadata, getBreadcrumbJsonLd, getFaqJsonLd, serializeJsonLd } from '@/lib/seo';
+import PropertyCard from '@/components/PropertyCard';
+import LeadCaptureForm from '@/components/LeadCaptureForm';
+import FaqAccordion from '@/components/FaqAccordion';
+
+interface NoidaSeoPageProps {
+  params: Promise<{ slug: string }>;
+}
+
+export async function generateStaticParams() {
+  return SEO_LANDING_PAGES.map((page) => ({ slug: page.slug }));
+}
+
+export async function generateMetadata({ params }: NoidaSeoPageProps): Promise<Metadata> {
+  const { slug } = await params;
+  const page = getSeoLandingPageBySlug(slug);
+  if (!page) {
+    return {
+      title: { absolute: 'Page Not Found | Noida Estate' },
+      robots: { index: false, follow: false },
+    };
+  }
+
+  return buildPageMetadata({
+    title: page.metaTitle,
+    description: page.metaDescription,
+    path: page.path,
+    keywords: page.keywords,
+    image: page.publicImagePath,
+    imageAlt: page.imageAlt,
+  });
+}
+
+export default async function NoidaProgrammaticSeoPage({ params }: NoidaSeoPageProps) {
+  const { slug } = await params;
+  const page = getSeoLandingPageBySlug(slug);
+  if (!page) {
+    notFound();
+  }
+
+  const matchedProperties = getMatchedPropertiesForSeoPage(page);
+  const relatedPages = getRelatedSeoPages(page);
+
+  const breadcrumbJsonLd = getBreadcrumbJsonLd([
+    { name: 'Home', path: '/' },
+    { name: 'Noida Guides', path: '/noida' },
+    { name: page.h1, path: page.path },
+  ]);
+  const faqJsonLd = getFaqJsonLd(page.faqs);
+
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(breadcrumbJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(faqJsonLd) }}
+      />
+
+      {/* Hero Section */}
+      <section className="border-b border-slate-200 bg-white">
+        <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
+          <nav aria-label="Breadcrumb" className="flex flex-wrap items-center text-xs text-slate-500">
+            <Link href="/" className="hover:text-[#0F4C3A]">
+              Home
+            </Link>
+            <span className="mx-2">/</span>
+            <Link href="/noida" className="hover:text-[#0F4C3A]">
+              Noida Guides
+            </Link>
+            <span className="mx-2">/</span>
+            <span className="text-slate-900">{page.marketName}</span>
+          </nav>
+
+          <div className="mt-6 grid grid-cols-1 items-stretch gap-8 lg:grid-cols-12 lg:gap-12">
+            <div className="flex flex-col justify-center lg:col-span-7">
+              <div className="flex flex-wrap items-center gap-x-2 text-xs text-slate-500">
+                <span className="font-medium text-[#0F4C3A]">{page.intentLabel}</span>
+                <span aria-hidden="true">·</span>
+                <span>{page.corridor}</span>
+                <span aria-hidden="true">·</span>
+                <span>Noida Estate Verified</span>
+              </div>
+
+              <h1
+                className={`${fraunces.className} mt-3 text-balance text-3xl font-semibold leading-[1.12] tracking-tight text-slate-950 sm:text-5xl`}
+              >
+                {page.h1}
+              </h1>
+
+              <p className="mt-4 text-base leading-relaxed text-slate-600">{page.intro}</p>
+
+              <div className="mt-6 flex flex-wrap items-center gap-4">
+                <a
+                  href="#sector-inquiry"
+                  className="inline-flex min-h-12 items-center rounded-lg bg-[#0F4C3A] px-6 py-3 text-sm font-medium text-white transition-colors hover:bg-[#0B3B2D]"
+                >
+                  Get {page.marketName} Price Sheet
+                </a>
+                <Link
+                  href="/properties"
+                  className="inline-flex min-h-12 items-center px-3 py-3 text-sm font-medium text-slate-700 hover:text-[#0F4C3A]"
+                >
+                  Browse Verified Inventory
+                </Link>
+              </div>
+            </div>
+
+            <div className="relative min-h-[240px] overflow-hidden rounded-xl bg-slate-100 sm:min-h-[320px] lg:col-span-5">
+              <Image
+                src={page.image}
+                alt={page.imageAlt}
+                fill
+                priority
+                sizes="(max-width: 1024px) 100vw, 42vw"
+                referrerPolicy="no-referrer"
+                className="object-cover"
+              />
+            </div>
+          </div>
+
+          {/* 4-Column Tabular KPI Strip */}
+          <dl className="mt-10 grid grid-cols-2 gap-6 border-t border-slate-200 pt-8 lg:grid-cols-4">
+            <div>
+              <dt className="text-xs text-slate-500">Indicative Band ({page.intentLabel})</dt>
+              <dd className={`${ibmPlexMono.className} mt-1 text-lg font-semibold text-[#0F4C3A] tabular-nums sm:text-xl`}>
+                {page.ticketRange}
+              </dd>
+            </div>
+            <div>
+              <dt className="text-xs text-slate-500">2026 Avg. Sector Rate</dt>
+              <dd className={`${ibmPlexMono.className} mt-1 text-lg font-semibold text-slate-950 tabular-nums sm:text-xl`}>
+                {page.avgRateSqFt}
+              </dd>
+            </div>
+            <div>
+              <dt className="text-xs text-slate-500">3-Year Appreciation</dt>
+              <dd className={`${ibmPlexMono.className} mt-1 text-lg font-semibold text-slate-950 tabular-nums sm:text-xl`}>
+                {page.appreciation3Yr}
+              </dd>
+            </div>
+            <div>
+              <dt className="text-xs text-slate-500">Avg. Rental Yield</dt>
+              <dd className={`${ibmPlexMono.className} mt-1 text-lg font-semibold text-slate-950 tabular-nums sm:text-xl`}>
+                {page.rentalYield}
+              </dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+
+      {/* Main Content + Sticky Lead Form */}
+      <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-start">
+          <div className="space-y-10 lg:col-span-7">
+            {/* Key Buyer Highlights */}
+            <div>
+              <h2 className={`${fraunces.className} text-2xl font-semibold text-slate-950`}>
+                Why Buyers Target {page.intentLabel} in {page.marketName}
+              </h2>
+              <p className="mt-3 text-sm leading-relaxed text-slate-600">{page.sectorOverview}</p>
+              <ul className="mt-5 space-y-3">
+                {page.highlights.map((item) => (
+                  <li key={item} className="flex items-start gap-3 text-sm text-slate-700">
+                    <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#0F4C3A]" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            {/* Connectivity & Landmarks Table */}
+            <div>
+              <h2 className={`${fraunces.className} text-2xl font-semibold text-slate-950`}>
+                {page.marketName} Connectivity &amp; Local Landmarks
+              </h2>
+              <div className="mt-4 overflow-hidden rounded-xl border border-slate-200 bg-white">
+                <dl className="divide-y divide-slate-200">
+                  <div className="grid grid-cols-1 gap-1 px-5 py-3.5 sm:grid-cols-12 sm:gap-4">
+                    <dt className="text-xs font-medium text-slate-500 sm:col-span-5">
+                      Nearest Metro Access
+                    </dt>
+                    <dd className="text-sm font-medium text-slate-900 sm:col-span-7">
+                      {page.nearestMetro}
+                    </dd>
+                  </div>
+                  <div className="grid grid-cols-1 gap-1 px-5 py-3.5 sm:grid-cols-12 sm:gap-4">
+                    <dt className="text-xs font-medium text-slate-500 sm:col-span-5">
+                      South Delhi / DND Commute
+                    </dt>
+                    <dd className="text-sm font-medium text-slate-900 sm:col-span-7">
+                      {page.dndDriveTime}
+                    </dd>
+                  </div>
+                  <div className="grid grid-cols-1 gap-1 px-5 py-3.5 sm:grid-cols-12 sm:gap-4">
+                    <dt className="text-xs font-medium text-slate-500 sm:col-span-5">
+                      Noida Int’l Airport (Jewar)
+                    </dt>
+                    <dd className="text-sm font-medium text-slate-900 sm:col-span-7">
+                      {page.jewarDriveTime}
+                    </dd>
+                  </div>
+                  <div className="grid grid-cols-1 gap-1 px-5 py-3.5 sm:grid-cols-12 sm:gap-4">
+                    <dt className="text-xs font-medium text-slate-500 sm:col-span-5">
+                      Primary Buyer Profile
+                    </dt>
+                    <dd className="text-sm font-medium text-slate-900 sm:col-span-7">
+                      {page.buyerProfile}
+                    </dd>
+                  </div>
+                </dl>
+              </div>
+
+              <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
+                {page.landmarks.map((landmark) => (
+                  <div
+                    key={landmark}
+                    className="flex items-start gap-2 rounded-lg border border-slate-200 bg-white p-3.5 text-xs font-medium text-slate-800"
+                  >
+                    <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#0F4C3A]" />
+                    <span>{landmark}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* UP-RERA Advisory Note */}
+            <div className="rounded-xl border border-slate-200 bg-white p-6">
+              <h2 className="text-sm font-semibold text-slate-950">
+                Noida Estate UP-RERA Verification Note
+              </h2>
+              <p className="mt-2 text-sm leading-relaxed text-slate-600">{page.reraNote}</p>
+            </div>
+
+            {/* FAQs */}
+            <div>
+              <h2 className={`${fraunces.className} text-2xl font-semibold text-slate-950`}>
+                Frequently Asked Questions
+              </h2>
+              <div className="mt-4">
+                <FaqAccordion items={page.faqs} />
+              </div>
+            </div>
+          </div>
+
+          {/* Sticky Lead Capture Sidebar */}
+          <aside id="sector-inquiry" className="lg:sticky lg:top-24 lg:col-span-5">
+            <LeadCaptureForm
+              sourcePage={`seo-${page.slug}`}
+              defaultInterest={page.formInterest}
+              defaultSector="Open to Recommendations"
+              propertyTitle={`${page.intentLabel} in ${page.marketName}`}
+              heading={`Request Verified ${page.marketName} Shortlist`}
+              subheading="Receive Noida Estate’s RERA-checked floor plans, exact pricing, and guided site visit slots."
+              ctaLabel="Get Verified Floor Plans & Visit"
+            />
+          </aside>
+        </div>
+      </section>
+
+      {/* Matched Verified Residences */}
+      <section className="border-t border-slate-200 bg-white">
+        <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
+          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+            <div>
+              <p className="text-xs font-medium text-[#0F4C3A]">Noida Estate Featured Inventory</p>
+              <h2 className={`${fraunces.className} mt-1 text-2xl font-semibold text-slate-950 sm:text-3xl`}>
+                Recommended UP-RERA Residences in Noida
+              </h2>
+            </div>
+            <Link
+              href="/properties"
+              className="text-sm font-medium text-[#0F4C3A] hover:underline"
+            >
+              View All Residences →
+            </Link>
+          </div>
+
+          <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-3">
+            {matchedProperties.map((property) => (
+              <PropertyCard key={property.slug} property={property} />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Internal Cross-Links for Crawl Depth & Topic Authority */}
+      <section className="border-t border-slate-200 bg-[#F8F9FA]">
+        <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+          <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
+            <h2 className={`${fraunces.className} text-xl font-semibold text-slate-950 sm:text-2xl`}>
+              Related Noida Estate Local Property Guides
+            </h2>
+            <Link href="/noida" className="text-xs font-medium text-[#0F4C3A] hover:underline">
+              Explore All 200 Noida Guides →
+            </Link>
+          </div>
+
+          <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            {relatedPages.map((rel) => (
+              <Link
+                key={rel.slug}
+                href={rel.path}
+                className="group flex flex-col justify-between rounded-lg border border-slate-200 bg-white p-4 transition-colors hover:border-[#0F4C3A]/40"
+              >
+                <div>
+                  <p className="text-xs text-slate-500">
+                    {rel.marketName} · {rel.intentLabel}
+                  </p>
+                  <p className="mt-1.5 text-sm font-medium text-slate-900 transition-colors group-hover:text-[#0F4C3A]">
+                    {rel.h1}
+                  </p>
+                </div>
+                <span className="mt-3 inline-flex items-center gap-1 text-xs font-medium text-[#0F4C3A]">
+                  <span>View Guide</span>
+                  <ArrowUpRight className="h-3.5 w-3.5" />
+                </span>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+    </>
+  );
+}

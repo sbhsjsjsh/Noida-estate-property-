@@ -92,6 +92,14 @@ export default function SiteFooter() {
                   Noida Expressway Corridor
                 </Link>
               </li>
+              <li>
+                <Link
+                  href="/noida"
+                  className="transition-colors hover:text-white"
+                >
+                  All 200 Noida Local Guides
+                </Link>
+              </li>
             </ul>
           </div>
 
