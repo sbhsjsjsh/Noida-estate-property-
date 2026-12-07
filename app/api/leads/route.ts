@@ -59,6 +59,8 @@ export async function POST(req: NextRequest) {
   const sector = sanitizeText(body.sector, 100);
   const interest = sanitizeText(body.interest, 120);
   const budget = sanitizeText(body.budget, 60);
+  const bhkConfiguration = sanitizeText(body.bhkConfiguration, 60);
+  const buyingTimeline = sanitizeText(body.buyingTimeline, 60);
   const propertyTitle = sanitizeText(body.propertyTitle, 180);
   const agencyName = sanitizeText(body.agencyName, 140);
   const reraLicense = sanitizeText(body.reraLicense, 60);
@@ -77,7 +79,8 @@ export async function POST(req: NextRequest) {
     );
   }
 
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+  const hasValidEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+  if ((leadType === 'realtor' && !hasValidEmail) || (email.length > 0 && !hasValidEmail)) {
     return NextResponse.json({ error: 'Please provide a valid email address.' }, { status: 400 });
   }
 
@@ -100,6 +103,8 @@ export async function POST(req: NextRequest) {
     sector: sector || 'Noida',
     interest: interest || 'General Inquiry',
     budget: budget || undefined,
+    bhkConfiguration: bhkConfiguration || undefined,
+    buyingTimeline: buyingTimeline || undefined,
     propertyTitle: propertyTitle || undefined,
     hasReraLicense: Boolean(reraLicense),
     sourcePage: sourcePage || 'direct',

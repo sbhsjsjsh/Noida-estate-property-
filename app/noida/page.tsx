@@ -80,7 +80,7 @@ export default function NoidaSeoDirectoryPage() {
         <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
           <div className="max-w-2xl">
             <p className="text-xs font-medium text-[#0F4C3A]">
-              Zero-Inventory Buyer Consultation · 21 Core &amp; Sector Guides
+              Zero-Inventory Buyer Consultation · 22 Core &amp; Sector Guides
             </p>
             <h2 className={`${fraunces.className} mt-1 text-2xl font-semibold text-slate-950`}>
               Start With Your Budget, BHK, or Corridor Requirement
@@ -88,6 +88,15 @@ export default function NoidaSeoDirectoryPage() {
           </div>
 
           <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            <Link
+              href="/where-to-buy-property-in-noida"
+              className="group flex min-h-14 items-center justify-between gap-3 rounded-lg border border-[#0F4C3A]/30 bg-white px-4 py-3 transition-colors hover:border-[#0F4C3A]"
+            >
+              <span className="text-sm font-medium text-slate-950 group-hover:text-[#0F4C3A]">
+                Where to Buy Property in Noida
+              </span>
+              <ArrowUpRight className="h-4 w-4 shrink-0 text-[#0F4C3A]" />
+            </Link>
             {[...BUYER_REQUIREMENT_GUIDES, ...LONGTAIL_BUYER_GUIDES].map((guide) => (
               <Link
                 key={guide.slug}

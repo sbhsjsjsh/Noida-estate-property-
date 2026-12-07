@@ -59,6 +59,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.85,
     },
     {
+      url: buildAbsoluteUrl('/where-to-buy-property-in-noida'),
+      lastModified: lastUpdated,
+      changeFrequency: 'weekly',
+      priority: 0.94,
+      images: [`${siteUrl}/images/noida-corridor.jpg`],
+    },
+    {
       url: buildAbsoluteUrl('/contact'),
       lastModified: lastUpdated,
       changeFrequency: 'monthly',

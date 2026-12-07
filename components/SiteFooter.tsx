@@ -31,6 +31,14 @@ export default function SiteFooter() {
             <h2 className="text-sm font-semibold text-white">Buyer Consultation</h2>
             <ul className="mt-4 space-y-2.5 text-sm">
               <li>
+                <Link
+                  href="/where-to-buy-property-in-noida"
+                  className="transition-colors hover:text-white"
+                >
+                  Where to Buy Property in Noida
+                </Link>
+              </li>
+              <li>
                 <Link href="/buy-property-in-noida" className="transition-colors hover:text-white">
                   Buy Property in Noida
                 </Link>
