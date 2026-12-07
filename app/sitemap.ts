@@ -5,6 +5,7 @@ import { SECTORS } from '@/lib/data/sectors';
 import { BLOG_POSTS } from '@/lib/data/blogs';
 import { SEO_LANDING_PAGES } from '@/lib/data/seo-pages';
 import { BUYER_REQUIREMENT_GUIDES } from '@/lib/data/buyer-guides';
+import { LONGTAIL_BUYER_GUIDES } from '@/lib/data/longtail-buyer-guides';
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const siteUrl = getSiteUrl();
@@ -97,6 +98,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
     images: [`${siteUrl}${guide.publicImagePath}`],
   }));
 
+  const longtailGuideRoutes: MetadataRoute.Sitemap = LONGTAIL_BUYER_GUIDES.map((guide) => ({
+    url: buildAbsoluteUrl(guide.path),
+    lastModified: lastUpdated,
+    changeFrequency: 'weekly',
+    priority: 0.9,
+    images: [`${siteUrl}${guide.publicImagePath}`],
+  }));
+
   const programmaticSeoRoutes: MetadataRoute.Sitemap = SEO_LANDING_PAGES.map((page) => ({
     url: buildAbsoluteUrl(page.path),
     lastModified: lastUpdated,
@@ -108,6 +117,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     ...staticRoutes,
     ...buyerGuideRoutes,
+    ...longtailGuideRoutes,
     ...propertyRoutes,
     ...sectorRoutes,
     ...blogRoutes,

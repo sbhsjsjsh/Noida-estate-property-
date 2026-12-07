@@ -11,7 +11,13 @@ import {
   getMatchedPropertiesForSeoPage,
   getRelatedSeoPages,
 } from '@/lib/data/seo-pages';
-import { buildPageMetadata, getBreadcrumbJsonLd, getFaqJsonLd, serializeJsonLd } from '@/lib/seo';
+import {
+  buildAbsoluteUrl,
+  buildPageMetadata,
+  getBreadcrumbJsonLd,
+  getFaqJsonLd,
+  serializeJsonLd,
+} from '@/lib/seo';
 import { BUYER_REQUIREMENT_GUIDES } from '@/lib/data/buyer-guides';
 import PropertyCard from '@/components/PropertyCard';
 import LeadCaptureForm from '@/components/LeadCaptureForm';
@@ -77,6 +83,18 @@ export default async function NoidaProgrammaticSeoPage({ params }: NoidaSeoPageP
     { name: page.h1, path: page.path },
   ]);
   const faqJsonLd = getFaqJsonLd(page.faqs);
+  const webPageJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    name: page.metaTitle,
+    description: page.metaDescription,
+    url: buildAbsoluteUrl(page.path),
+    about: {
+      '@type': 'Thing',
+      name: page.primaryKeyword,
+    },
+    keywords: [page.primaryKeyword, ...page.relatedKeywords].join(', '),
+  };
 
   return (
     <>
@@ -87,6 +105,10 @@ export default async function NoidaProgrammaticSeoPage({ params }: NoidaSeoPageP
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(faqJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(webPageJsonLd) }}
       />
 
       {/* Hero Section */}
@@ -479,6 +501,36 @@ export default async function NoidaProgrammaticSeoPage({ params }: NoidaSeoPageP
               <p className="mt-2 text-sm leading-relaxed text-slate-600">{page.reraNote}</p>
             </div>
 
+            {/* Dedicated Buyer Enquiry CTA Banner */}
+            <div className="rounded-xl border border-[#0F4C3A]/20 bg-[#0F4C3A] p-6 text-white sm:p-7">
+              <p className="text-xs font-medium text-emerald-200">
+                Direct Buyer Enquiry · Noida Estate Advisory
+              </p>
+              <h2 className={`${fraunces.className} mt-2 text-2xl font-semibold text-white`}>
+                {isConsultationPage
+                  ? `Share Your ${page.marketName} Property Requirement`
+                  : `Get Verified ${page.marketName} Options Matched to Your Budget`}
+              </h2>
+              <p className="mt-2 text-sm leading-relaxed text-emerald-50/90">
+                Tell us your exact budget, BHK requirement, and timeline—Noida Estate connects you
+                with vetted builders, local dealers, and UP-RERA channel partners without portal
+                spam.
+              </p>
+              <div className="mt-5 flex flex-wrap items-center gap-4">
+                <a
+                  href="#sector-inquiry"
+                  className="inline-flex min-h-11 items-center rounded-lg bg-white px-5 py-2.5 text-sm font-semibold text-[#0F4C3A] transition-colors hover:bg-emerald-50"
+                >
+                  {isConsultationPage
+                    ? 'Submit Property Requirement'
+                    : `Request ${page.marketName} Shortlist`}
+                </a>
+                <span className="text-xs text-emerald-100/90">
+                  Zero owned stock · Verified cost sheets &amp; site visits
+                </span>
+              </div>
+            </div>
+
             {/* FAQs */}
             <div>
               <h2 className={`${fraunces.className} text-2xl font-semibold text-slate-950`}>
@@ -487,6 +539,18 @@ export default async function NoidaProgrammaticSeoPage({ params }: NoidaSeoPageP
               <div className="mt-4">
                 <FaqAccordion items={page.faqs} />
               </div>
+            </div>
+
+            {/* Editorial Primary & Related Buyer Topics */}
+            <div className="border-t border-slate-200 pt-6 text-xs leading-relaxed text-slate-600">
+              <p>
+                <span className="font-semibold text-slate-900">Primary Topic:</span>{' '}
+                {page.primaryKeyword}
+              </p>
+              <p className="mt-1.5">
+                <span className="font-semibold text-slate-900">Related Buyer Searches:</span>{' '}
+                {page.relatedKeywords.join(' · ')}
+              </p>
             </div>
           </div>
 

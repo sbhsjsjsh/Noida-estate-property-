@@ -67,6 +67,8 @@ export interface ProgrammaticSeoPage {
   h1: string;
   metaTitle: string;
   metaDescription: string;
+  primaryKeyword: string;
+  relatedKeywords: string[];
   keywords: string[];
   avgRateSqFt: string;
   ticketRange: string;
@@ -1474,11 +1476,19 @@ export const SEO_LANDING_PAGES: ProgrammaticSeoPage[] = ALL_NOIDA_MICRO_MARKETS.
       h1: intent.h1Template(market),
       metaTitle: intent.metaTitleTemplate(market),
       metaDescription: intent.metaDescTemplate(market),
+      primaryKeyword: `${intent.label} in ${market.name}`,
+      relatedKeywords: [
+        `buy property in ${market.name}`,
+        `flats near ${market.nearestMetro.split('(')[0].trim()}`,
+        `${market.shortName} Noida 2026 rates (${market.avgRateSqFt})`,
+        `Noida Estate ${market.corridor} consultation`,
+      ],
       keywords: [
-        `${intent.label.toLowerCase()} in ${market.name.toLowerCase()}`,
-        `${market.shortName.toLowerCase()} noida property`,
-        `noida estate ${market.shortName.toLowerCase()}`,
-        `${market.corridor.toLowerCase()} real estate`,
+        `${intent.label} in ${market.name}`,
+        `buy property in ${market.name}`,
+        `flats near ${market.nearestMetro.split('(')[0].trim()}`,
+        `${market.shortName} Noida 2026 rates`,
+        `Noida Estate ${market.corridor} consultation`,
       ],
       avgRateSqFt: market.avgRateSqFt,
       ticketRange: intent.priceMetric(market),

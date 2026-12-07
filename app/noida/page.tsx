@@ -4,6 +4,7 @@ import { ArrowUpRight } from 'lucide-react';
 import { fraunces } from '@/lib/fonts';
 import { ALL_NOIDA_MICRO_MARKETS, SEO_LANDING_PAGES } from '@/lib/data/seo-pages';
 import { BUYER_REQUIREMENT_GUIDES } from '@/lib/data/buyer-guides';
+import { LONGTAIL_BUYER_GUIDES } from '@/lib/data/longtail-buyer-guides';
 import { buildPageMetadata, getBreadcrumbJsonLd, serializeJsonLd } from '@/lib/seo';
 import SeoDirectoryBrowser, { type SeoDirectoryItem } from '@/components/SeoDirectoryBrowser';
 import LeadCaptureForm from '@/components/LeadCaptureForm';
@@ -79,7 +80,7 @@ export default function NoidaSeoDirectoryPage() {
         <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
           <div className="max-w-2xl">
             <p className="text-xs font-medium text-[#0F4C3A]">
-              Zero-Inventory Buyer Consultation · 11 Core Guides
+              Zero-Inventory Buyer Consultation · 21 Core &amp; Sector Guides
             </p>
             <h2 className={`${fraunces.className} mt-1 text-2xl font-semibold text-slate-950`}>
               Start With Your Budget, BHK, or Corridor Requirement
@@ -87,7 +88,7 @@ export default function NoidaSeoDirectoryPage() {
           </div>
 
           <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
-            {BUYER_REQUIREMENT_GUIDES.map((guide) => (
+            {[...BUYER_REQUIREMENT_GUIDES, ...LONGTAIL_BUYER_GUIDES].map((guide) => (
               <Link
                 key={guide.slug}
                 href={guide.path}

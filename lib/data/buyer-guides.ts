@@ -7,6 +7,8 @@ export interface BuyerGuidePageData {
   navLabel: string;
   metaTitle: string;
   metaDescription: string;
+  primaryKeyword?: string;
+  relatedKeywords?: string[];
   keywords: string[];
   heroEyebrow: string;
   h1: string;

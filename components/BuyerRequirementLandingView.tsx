@@ -6,7 +6,13 @@ import {
   BUYER_REQUIREMENT_GUIDES,
   type BuyerGuidePageData,
 } from '@/lib/data/buyer-guides';
-import { getBreadcrumbJsonLd, getFaqJsonLd, serializeJsonLd } from '@/lib/seo';
+import { LONGTAIL_BUYER_GUIDES } from '@/lib/data/longtail-buyer-guides';
+import {
+  buildAbsoluteUrl,
+  getBreadcrumbJsonLd,
+  getFaqJsonLd,
+  serializeJsonLd,
+} from '@/lib/seo';
 import LeadCaptureForm from '@/components/LeadCaptureForm';
 import FaqAccordion from '@/components/FaqAccordion';
 import SeoUtilityCalculator from '@/components/SeoUtilityCalculator';
@@ -24,9 +30,27 @@ export default function BuyerRequirementLandingView({
     { name: guide.navLabel, path: guide.path },
   ]);
   const faqJsonLd = getFaqJsonLd(guide.faqs);
+  const primaryKeyword = guide.primaryKeyword ?? guide.keywords[0] ?? guide.navLabel;
+  const relatedKeywords =
+    guide.relatedKeywords && guide.relatedKeywords.length > 0
+      ? guide.relatedKeywords
+      : guide.keywords.slice(1, 5);
+  const webPageJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    name: guide.metaTitle,
+    description: guide.metaDescription,
+    url: buildAbsoluteUrl(guide.path),
+    about: {
+      '@type': 'Thing',
+      name: primaryKeyword,
+    },
+    keywords: [primaryKeyword, ...relatedKeywords].join(', '),
+  };
 
+  const allBuyerGuides = [...BUYER_REQUIREMENT_GUIDES, ...LONGTAIL_BUYER_GUIDES];
   const relatedGuides = guide.relatedGuideSlugs
-    .map((slug) => BUYER_REQUIREMENT_GUIDES.find((g) => g.slug === slug))
+    .map((slug) => allBuyerGuides.find((g) => g.slug === slug))
     .filter((g): g is BuyerGuidePageData => Boolean(g));
 
   return (
@@ -38,6 +62,10 @@ export default function BuyerRequirementLandingView({
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(faqJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(webPageJsonLd) }}
       />
 
       {/* Editorial Hero */}
@@ -244,6 +272,30 @@ export default function BuyerRequirementLandingView({
               </ul>
             </div>
 
+            {/* Dedicated Buyer Enquiry CTA Banner */}
+            <div className="rounded-xl border border-[#0F4C3A]/20 bg-[#0F4C3A] p-6 text-white sm:p-7">
+              <p className="text-xs font-medium text-emerald-200">
+                Free Buyer Requirement Matching · Noida Estate
+              </p>
+              <h2 className={`${fraunces.className} mt-2 text-2xl font-semibold text-white`}>
+                {guide.formDefaults.heading}
+              </h2>
+              <p className="mt-2 text-sm leading-relaxed text-emerald-50/90">
+                {guide.formDefaults.subheading}
+              </p>
+              <div className="mt-5 flex flex-wrap items-center gap-4">
+                <a
+                  href="#submit-requirement"
+                  className="inline-flex min-h-11 items-center rounded-lg bg-white px-5 py-2.5 text-sm font-semibold text-[#0F4C3A] transition-colors hover:bg-emerald-50"
+                >
+                  {guide.formDefaults.ctaLabel}
+                </a>
+                <span className="text-xs text-emerald-100/90">
+                  Zero owned stock · Vetted builders, dealers &amp; UP-RERA partners
+                </span>
+              </div>
+            </div>
+
             {/* FAQs */}
             <div>
               <h2 className={`${fraunces.className} text-2xl font-semibold text-slate-950`}>
@@ -252,6 +304,20 @@ export default function BuyerRequirementLandingView({
               <div className="mt-4">
                 <FaqAccordion items={guide.faqs} />
               </div>
+            </div>
+
+            {/* Editorial Primary & Related Search Focus */}
+            <div className="border-t border-slate-200 pt-6 text-xs leading-relaxed text-slate-600">
+              <p>
+                <span className="font-semibold text-slate-900">Buyer Guide Focus:</span>{' '}
+                {primaryKeyword}
+              </p>
+              {relatedKeywords.length > 0 && (
+                <p className="mt-1.5">
+                  <span className="font-semibold text-slate-900">Related Buyer Searches:</span>{' '}
+                  {relatedKeywords.join(' · ')}
+                </p>
+              )}
             </div>
           </div>
 
