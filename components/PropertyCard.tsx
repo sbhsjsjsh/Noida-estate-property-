@@ -3,6 +3,7 @@ import Image from 'next/image';
 import { ArrowUpRight } from 'lucide-react';
 import type { PropertyListing } from '@/lib/data/properties';
 import { fraunces, ibmPlexMono } from '@/lib/fonts';
+import { formatIndianNumber } from '@/lib/utils';
 
 interface PropertyCardProps {
   property: PropertyListing;
@@ -58,7 +59,7 @@ export default function PropertyCard({ property }: PropertyCardProps) {
           <div className="text-right">
             <p className="text-xs text-slate-500">Super Area</p>
             <p className={`${ibmPlexMono.className} mt-0.5 text-sm font-medium text-slate-700 tabular-nums`}>
-              {property.areaSqFt.toLocaleString('en-IN')} sq.ft
+              {formatIndianNumber(property.areaSqFt)} sq.ft
             </p>
           </div>
         </div>

@@ -4,6 +4,7 @@ import { useMemo, useState } from 'react';
 import Link from 'next/link';
 import { ArrowUpRight, Search, RotateCcw, ChevronDown } from 'lucide-react';
 import { fraunces, ibmPlexMono } from '@/lib/fonts';
+import { formatCommaNumber } from '@/lib/utils';
 
 export interface SeoDirectoryItem {
   slug: string;
@@ -38,6 +39,7 @@ export default function SeoDirectoryBrowser({ items }: SeoDirectoryBrowserProps)
   const [selectedCategory, setSelectedCategory] = useState('All Guides');
   const [selectedMarket, setSelectedMarket] = useState('All Sectors');
   const [query, setQuery] = useState('');
+  const [toggledSectors, setToggledSectors] = useState<Record<string, boolean>>({});
 
   const isFiltered =
     selectedCategory !== 'All Guides' || selectedMarket !== 'All Sectors' || query.trim() !== '';
@@ -148,9 +150,9 @@ export default function SeoDirectoryBrowser({ items }: SeoDirectoryBrowserProps)
         <span>
           Showing{' '}
           <strong className={`${ibmPlexMono.className} font-semibold text-slate-900 tabular-nums`}>
-            {filtered.length.toLocaleString('en-US')}
+            {formatCommaNumber(filtered.length)}
           </strong>{' '}
-          of {items.length.toLocaleString('en-US')} Noida Estate local guides across{' '}
+          of {formatCommaNumber(items.length)} Noida Estate local guides across{' '}
           <strong className={`${ibmPlexMono.className} font-semibold text-slate-900 tabular-nums`}>
             {groupedByMarket.length}
           </strong>{' '}
@@ -173,7 +175,7 @@ export default function SeoDirectoryBrowser({ items }: SeoDirectoryBrowserProps)
         <div className="mt-8 rounded-xl border border-slate-200 bg-white p-10 text-center">
           <p className="text-base font-semibold text-slate-900">No matching guides found</p>
           <p className="mt-1.5 text-sm text-slate-600">
-            Clear your filters to browse all {items.length.toLocaleString('en-US')} Noida duplex,
+            Clear your filters to browse all {formatCommaNumber(items.length)} Noida duplex,
             apartment, financing, and sector price guides.
           </p>
           <button
@@ -181,62 +183,83 @@ export default function SeoDirectoryBrowser({ items }: SeoDirectoryBrowserProps)
             onClick={resetFilters}
             className="mt-5 inline-flex min-h-11 items-center rounded-lg bg-[#0F4C3A] px-5 py-2.5 text-sm font-medium text-white hover:bg-[#0B3B2D]"
           >
-            Show All {items.length.toLocaleString('en-US')} Guides
+            Show All {formatCommaNumber(items.length)} Guides
           </button>
         </div>
       ) : (
         <div className="mt-6 space-y-5">
-          {groupedByMarket.map((group, index) => (
-            <details
-              key={group.marketName}
-              open={isFiltered || index < 5}
-              className="group/sector rounded-xl border border-slate-200 bg-white"
-            >
-              <summary className="flex cursor-pointer list-none flex-col justify-between gap-2 p-5 transition-colors hover:bg-slate-50/70 sm:flex-row sm:items-center sm:p-6">
-                <div>
-                  <p className="text-xs font-medium text-[#0F4C3A]">{group.corridor}</p>
-                  <h2 className={`${fraunces.className} mt-0.5 text-xl font-semibold text-slate-950 sm:text-2xl`}>
-                    {group.marketName}
-                  </h2>
-                </div>
-                <div className="flex items-center justify-between gap-4 sm:justify-end">
-                  <div className="text-left sm:text-right">
-                    <p className={`${ibmPlexMono.className} text-xs font-medium text-slate-700 tabular-nums`}>
-                      {group.avgRateSqFt} / sq.ft
-                    </p>
-                    <p className="text-xs text-slate-500">{group.pages.length} independent guides</p>
+          {groupedByMarket.map((group, index) => {
+            const isOpen =
+              toggledSectors[group.marketName] !== undefined
+                ? toggledSectors[group.marketName]
+                : isFiltered || index < 5;
+            return (
+              <div
+                key={group.marketName}
+                className="rounded-xl border border-slate-200 bg-white"
+              >
+                <button
+                  type="button"
+                  aria-expanded={isOpen}
+                  onClick={() =>
+                    setToggledSectors((prev) => ({
+                      ...prev,
+                      [group.marketName]: !isOpen,
+                    }))
+                  }
+                  className="flex w-full cursor-pointer flex-col justify-between gap-2 p-5 text-left transition-colors hover:bg-slate-50/70 sm:flex-row sm:items-center sm:p-6"
+                >
+                  <div>
+                    <p className="text-xs font-medium text-[#0F4C3A]">{group.corridor}</p>
+                    <h2 className={`${fraunces.className} mt-0.5 text-xl font-semibold text-slate-950 sm:text-2xl`}>
+                      {group.marketName}
+                    </h2>
                   </div>
-                  <ChevronDown className="h-5 w-5 shrink-0 text-slate-400 transition-transform duration-200 group-open/sector:rotate-180" />
-                </div>
-              </summary>
+                  <div className="flex items-center justify-between gap-4 sm:justify-end">
+                    <div className="text-left sm:text-right">
+                      <p className={`${ibmPlexMono.className} text-xs font-medium text-slate-700 tabular-nums`}>
+                        {group.avgRateSqFt} / sq.ft
+                      </p>
+                      <p className="text-xs text-slate-500">{group.pages.length} independent guides</p>
+                    </div>
+                    <ChevronDown
+                      className={`h-5 w-5 shrink-0 text-slate-400 transition-transform duration-200 ${
+                        isOpen ? 'rotate-180' : ''
+                      }`}
+                    />
+                  </div>
+                </button>
 
-              <div className="border-t border-slate-100 p-4 sm:p-6">
-                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                  {group.pages.map((page) => (
-                    <Link
-                      key={page.slug}
-                      href={page.path}
-                      prefetch={false}
-                      className="group flex items-center justify-between gap-4 rounded-lg border border-slate-100 bg-[#F8F9FA] px-4 py-3.5 transition-colors hover:border-[#0F4C3A]/35 hover:bg-white"
-                    >
-                      <div className="min-w-0">
-                        <p className="text-xs text-slate-500">
-                          {page.intentLabel} ·{' '}
-                          <span className={`${ibmPlexMono.className} text-slate-700 tabular-nums`}>
-                            {page.ticketRange}
-                          </span>
-                        </p>
-                        <p className="mt-0.5 truncate text-sm font-medium text-slate-950 transition-colors group-hover:text-[#0F4C3A]">
-                          {page.h1}
-                        </p>
-                      </div>
-                      <ArrowUpRight className="h-4 w-4 shrink-0 text-slate-400 transition-colors group-hover:text-[#0F4C3A]" />
-                    </Link>
-                  ))}
-                </div>
+                {isOpen && (
+                  <div className="border-t border-slate-100 p-4 sm:p-6">
+                    <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                      {group.pages.map((page) => (
+                        <Link
+                          key={page.slug}
+                          href={page.path}
+                          prefetch={false}
+                          className="group flex items-center justify-between gap-4 rounded-lg border border-slate-100 bg-[#F8F9FA] px-4 py-3.5 transition-colors hover:border-[#0F4C3A]/35 hover:bg-white"
+                        >
+                          <div className="min-w-0">
+                            <p className="text-xs text-slate-500">
+                              {page.intentLabel} ·{' '}
+                              <span className={`${ibmPlexMono.className} text-slate-700 tabular-nums`}>
+                                {page.ticketRange}
+                              </span>
+                            </p>
+                            <p className="mt-0.5 truncate text-sm font-medium text-slate-950 transition-colors group-hover:text-[#0F4C3A]">
+                              {page.h1}
+                            </p>
+                          </div>
+                          <ArrowUpRight className="h-4 w-4 shrink-0 text-slate-400 transition-colors group-hover:text-[#0F4C3A]" />
+                        </Link>
+                      ))}
+                    </div>
+                  </div>
+                )}
               </div>
-            </details>
-          ))}
+            );
+          })}
         </div>
       )}
     </div>

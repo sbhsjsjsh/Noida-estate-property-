@@ -153,7 +153,7 @@ export default function SiteFooter() {
         </div>
 
         <div className="mt-12 flex flex-col justify-between gap-4 border-t border-slate-800 pt-6 text-xs text-slate-500 sm:flex-row sm:items-center">
-          <p>© {new Date().getFullYear()} Noida Estate. All rights reserved.</p>
+          <p>© 2026 Noida Estate. All rights reserved.</p>
           <p>UP-RERA compliant property advisory · Prices indicative and subject to unit availability.</p>
         </div>
       </div>

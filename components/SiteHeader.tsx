@@ -16,7 +16,8 @@ const NAV_LINKS = [
 ];
 
 export default function SiteHeader() {
-  const pathname = usePathname();
+  const rawPathname = usePathname();
+  const pathname = rawPathname ? rawPathname.replace(/\/+$/, '') || '/' : '/';
   const [mobileOpen, setMobileOpen] = useState(false);
 
   return (

@@ -87,7 +87,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   const websiteJsonLd = getWebsiteJsonLd();
 
   return (
-    <html lang="en" className="scroll-smooth">
+    <html lang="en" className="scroll-smooth" suppressHydrationWarning>
       <body
         suppressHydrationWarning
         className={`${plusJakartaSans.className} min-h-screen bg-[#F8F9FA] text-slate-900 antialiased selection:bg-[#0F4C3A] selection:text-white`}

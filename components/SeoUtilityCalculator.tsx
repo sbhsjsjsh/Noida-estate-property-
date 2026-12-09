@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { Calculator, Percent, TrendingUp } from 'lucide-react';
 import { fraunces, ibmPlexMono } from '@/lib/fonts';
+import { formatIndianNumber } from '@/lib/utils';
 
 interface SeoUtilityCalculatorProps {
   marketName: string;
@@ -18,11 +19,11 @@ function formatInrCompact(lakhs: number): string {
   if (lakhs >= 100) {
     return `₹${(lakhs / 100).toFixed(2)} Cr`;
   }
-  return `₹${Math.round(lakhs).toLocaleString('en-IN')} Lakh`;
+  return `₹${formatIndianNumber(lakhs)} Lakh`;
 }
 
 function formatInrFull(rupees: number): string {
-  return `₹${Math.round(rupees).toLocaleString('en-IN')}`;
+  return `₹${formatIndianNumber(rupees)}`;
 }
 
 export default function SeoUtilityCalculator({

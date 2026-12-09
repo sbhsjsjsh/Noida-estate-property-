@@ -5,6 +5,7 @@ import { fraunces } from '@/lib/fonts';
 import { ALL_NOIDA_MICRO_MARKETS, SEO_LANDING_PAGES } from '@/lib/data/seo-pages';
 import { BUYER_REQUIREMENT_GUIDES } from '@/lib/data/buyer-guides';
 import { LONGTAIL_BUYER_GUIDES } from '@/lib/data/longtail-buyer-guides';
+import { ULTRA_LOW_VOLUME_GUIDES } from '@/lib/data/ultra-low-volume-guides';
 import { buildPageMetadata, getBreadcrumbJsonLd, serializeJsonLd } from '@/lib/seo';
 import SeoDirectoryBrowser, { type SeoDirectoryItem } from '@/components/SeoDirectoryBrowser';
 import LeadCaptureForm from '@/components/LeadCaptureForm';
@@ -109,6 +110,30 @@ export default function NoidaSeoDirectoryPage() {
                 <ArrowUpRight className="h-4 w-4 shrink-0 text-slate-400 group-hover:text-[#0F4C3A]" />
               </Link>
             ))}
+          </div>
+          <div className="mt-10 border-t border-slate-200 pt-8">
+            <div className="max-w-2xl">
+              <p className="text-xs font-medium text-[#0F4C3A]">
+                Hyper-Specific Niche Buyer Guides · 20 Low-Competition Searches
+              </p>
+              <h3 className={`${fraunces.className} mt-1 text-xl font-semibold text-slate-950`}>
+                Landmark, Registry, School &amp; Budget-Capped Noida Guides
+              </h3>
+            </div>
+            <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+              {ULTRA_LOW_VOLUME_GUIDES.map((guide) => (
+                <Link
+                  key={guide.slug}
+                  href={guide.path}
+                  className="group flex min-h-14 items-center justify-between gap-3 rounded-lg border border-slate-200 bg-white px-4 py-3 transition-colors hover:border-[#0F4C3A]/40"
+                >
+                  <span className="text-sm font-medium text-slate-900 group-hover:text-[#0F4C3A]">
+                    {guide.navLabel}
+                  </span>
+                  <ArrowUpRight className="h-4 w-4 shrink-0 text-slate-400 group-hover:text-[#0F4C3A]" />
+                </Link>
+              ))}
+            </div>
           </div>
         </div>
       </section>

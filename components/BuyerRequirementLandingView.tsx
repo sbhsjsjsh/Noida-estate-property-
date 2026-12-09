@@ -7,6 +7,7 @@ import {
   type BuyerGuidePageData,
 } from '@/lib/data/buyer-guides';
 import { LONGTAIL_BUYER_GUIDES } from '@/lib/data/longtail-buyer-guides';
+import { ULTRA_LOW_VOLUME_GUIDES } from '@/lib/data/ultra-low-volume-guides';
 import {
   buildAbsoluteUrl,
   getBreadcrumbJsonLd,
@@ -48,7 +49,11 @@ export default function BuyerRequirementLandingView({
     keywords: [primaryKeyword, ...relatedKeywords].join(', '),
   };
 
-  const allBuyerGuides = [...BUYER_REQUIREMENT_GUIDES, ...LONGTAIL_BUYER_GUIDES];
+  const allBuyerGuides = [
+    ...BUYER_REQUIREMENT_GUIDES,
+    ...LONGTAIL_BUYER_GUIDES,
+    ...ULTRA_LOW_VOLUME_GUIDES,
+  ];
   const relatedGuides = guide.relatedGuideSlugs
     .map((slug) => allBuyerGuides.find((g) => g.slug === slug))
     .filter((g): g is BuyerGuidePageData => Boolean(g));

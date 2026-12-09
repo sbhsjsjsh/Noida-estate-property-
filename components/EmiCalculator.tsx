@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from 'react';
 import { ibmPlexMono, fraunces } from '@/lib/fonts';
+import { formatIndianNumber } from '@/lib/utils';
 
 interface EmiCalculatorProps {
   defaultPriceCrores?: number;
@@ -141,7 +142,7 @@ export default function EmiCalculator({ defaultPriceCrores = 3.95 }: EmiCalculat
             <p
               className={`${ibmPlexMono.className} mt-1 text-3xl font-semibold text-[#0F4C3A] tabular-nums`}
             >
-              ₹{metrics.monthlyEmi.toLocaleString('en-IN')}
+              ₹{formatIndianNumber(metrics.monthlyEmi)}
             </p>
           </div>
 
