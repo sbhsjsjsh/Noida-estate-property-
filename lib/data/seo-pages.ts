@@ -3,6 +3,7 @@ import { PROPERTIES, SITE_IMAGES, type PropertyListing } from './properties';
 import { EXPANDED_NOIDA_MARKETS } from './noida-markets-expansion';
 import { EXPANDED_LOW_COMPETITION_INTENTS } from './seo-intents-expansion';
 import { BUYER_REQUIREMENT_INTENTS } from './seo-intents-buyer-requirement';
+import { LOW_VOLUME_LONGTAIL_INTENTS } from './seo-intents-low-volume';
 import { buildIndependentPageKit, type IndependentPageKit } from './seo-independent-content';
 
 export interface NoidaMicroMarket {
@@ -1449,6 +1450,7 @@ export const ALL_LOW_COMPETITION_INTENTS: LowCompetitionIntent[] = [
   ...LOW_COMPETITION_INTENTS,
   ...EXPANDED_LOW_COMPETITION_INTENTS,
   ...BUYER_REQUIREMENT_INTENTS,
+  ...LOW_VOLUME_LONGTAIL_INTENTS,
 ];
 
 const MARKET_BY_SLUG = new Map<string, NoidaMicroMarket>(
@@ -1459,7 +1461,7 @@ const INTENT_BY_ID = new Map<string, LowCompetitionIntent>(
   ALL_LOW_COMPETITION_INTENTS.map((i) => [i.id, i])
 );
 
-// Generate all 2,500 low-competition SEO pages (50 Noida micro-markets × 50 buyer intents = 2,500 slugs)
+// Generate all 2,600 low-competition SEO pages (50 Noida micro-markets × 52 buyer intents = 2,600 slugs)
 export const SEO_LANDING_PAGES: ProgrammaticSeoPage[] = ALL_NOIDA_MICRO_MARKETS.flatMap((market) =>
   ALL_LOW_COMPETITION_INTENTS.map((intent) => {
     const slug = `${intent.slugPrefix}-${market.slugPart}`;

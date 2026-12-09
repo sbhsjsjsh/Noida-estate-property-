@@ -205,7 +205,7 @@ export default function HomePage() {
               href="/noida"
               className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap text-sm font-medium text-[#0F4C3A] hover:text-[#0B3B2D]"
             >
-              <span>Browse All 2,500 Local Guides</span>
+              <span>Browse All 2,600 Local Guides</span>
               <ArrowRight className="h-4 w-4" />
             </Link>
           </div>

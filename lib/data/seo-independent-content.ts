@@ -157,6 +157,46 @@ function buildDecisionTable(
     };
   }
 
+  // 0D. Registry-Open Resale Flats Verification Table
+  if (intent.id === 'registry-open-resale-flats-checklist') {
+    const stamp8 = p3 * 0.08;
+    return {
+      title: `Registry-Open Resale Verification Checklist for ${market.name}`,
+      subtitle: `Key title, Noida Authority, and loan checks before paying token money in ${market.shortName}.`,
+      headers: ['Verification Stage', 'What to Confirm', 'Impact on Your Purchase'],
+      rows: [
+        ['Tripartite Sub-Lease Deed', 'Seller’s registered conveyance deed or active sub-registrar slot', 'Enables full 80% SBI/HDFC resale home loan'],
+        ['Noida Authority Zero-Dues', 'Confirm builder land-dues clearance for the exact tower', 'Prevents indefinite delay in ownership mutation'],
+        ['Occupancy Certificate (OC)', 'Tower-specific OC issued by Noida Authority / GNIDA', 'Confirms 0% GST and legal habitability'],
+        ['RWA No-Dues & Transfer Fee', 'Check pending CAM/electricity arrears & per sq.ft transfer fee', 'Avoids surprise ₹1.5L–₹4L hidden closing bills'],
+        ['Statutory Stamp + Reg. (8%)', `~${formatLakhsOrCr(stamp8)} on median ${market.shortName} 3 BHK`, 'Paid via e-Stamp at Gautam Buddh Nagar sub-registrar'],
+      ],
+    };
+  }
+
+  // 0E. All-Inclusive Flat Cost Breakdown Table
+  if (intent.id === 'first-time-homebuyer-flat-cost-breakdown') {
+    const base3 = p3;
+    const stamp7 = base3 * 0.07;
+    const reg1 = base3 * 0.01;
+    const extras = Math.max(4.5, Number((base3 * 0.03).toFixed(1)));
+    const totalReady = base3 + stamp7 + reg1 + extras;
+    const gst5 = base3 * 0.05;
+    return {
+      title: `All-Inclusive Flat Cost Breakdown in ${market.name} (2026 Estimate)`,
+      subtitle: `Illustrative closing sheet modeled on ${market.shortName}’s median 3 BHK (${formatLakhsOrCr(base3)}) across ${market.corridor}.`,
+      headers: ['Cost Component', 'Ready Resale (OC Received)', 'Under-Construction (UP-RERA)'],
+      rows: [
+        ['Agreement / Base Flat Value', formatLakhsOrCr(base3), formatLakhsOrCr(base3)],
+        ['GST (5% Non-OC / 0% OC)', '₹0 (Zero GST)', `~${formatLakhsOrCr(gst5)} (5% GST)`],
+        ['UP Stamp Duty (7%)', `~${formatLakhsOrCr(stamp7)}`, `~${formatLakhsOrCr(stamp7)}`],
+        ['Registration Fee (1%)', `~${formatLakhsOrCr(reg1)}`, `~${formatLakhsOrCr(reg1)}`],
+        ['Parking, Club, IFMS / Transfer', `~${formatLakhsOrCr(extras)}`, `~${formatLakhsOrCr(extras + 2.5)}`],
+        ['Est. True All-Inclusive Total', `~${formatLakhsOrCr(totalReady)}`, `~${formatLakhsOrCr(totalReady + gst5 + 2.5)}`],
+      ],
+    };
+  }
+
   // 0C. Budget-Tiered Property Options & Consultation Table
   if (
     [

@@ -104,7 +104,7 @@ export default function BuyerRequirementLandingView({
                   href="/noida"
                   className="inline-flex min-h-12 items-center px-3 py-3 text-sm font-medium text-slate-700 hover:text-[#0F4C3A]"
                 >
-                  Explore 2,500 Sector Guides
+                  Explore 2,600 Sector Guides
                 </Link>
               </div>
             </div>
@@ -348,7 +348,7 @@ export default function BuyerRequirementLandingView({
               </h2>
             </div>
             <Link href="/noida" className="text-xs font-medium text-[#0F4C3A] hover:underline">
-              Browse All 2,500 Local Sector Guides →
+              Browse All 2,600 Local Sector Guides →
             </Link>
           </div>
 
