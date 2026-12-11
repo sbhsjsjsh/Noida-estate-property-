@@ -1,9 +1,15 @@
 import type { StaticImageData } from 'next/image';
 import { SITE_IMAGES } from './properties';
 
+export interface BlogSubSection {
+  subHeading: string;
+  paragraphs: string[];
+}
+
 export interface BlogSection {
   heading: string;
   paragraphs: string[];
+  subSections?: BlogSubSection[];
   bullets?: string[];
   table?: {
     headers: string[];

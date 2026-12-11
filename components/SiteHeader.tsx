@@ -6,6 +6,7 @@ import { usePathname } from 'next/navigation';
 import { Menu, X } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import { fraunces } from '@/lib/fonts';
+import { useTallyPopup } from '@/components/TallyPopupProvider';
 
 const NAV_LINKS = [
   { href: '/duplex-in-noida', label: 'Duplexes' },
@@ -19,6 +20,7 @@ export default function SiteHeader() {
   const rawPathname = usePathname();
   const pathname = rawPathname ? rawPathname.replace(/\/+$/, '') || '/' : '/';
   const [mobileOpen, setMobileOpen] = useState(false);
+  const { openPopup } = useTallyPopup();
 
   return (
     <header className="sticky top-0 z-40 border-b border-slate-200/80 bg-white/95 backdrop-blur-md">
@@ -59,12 +61,13 @@ export default function SiteHeader() {
 
         {/* Zone 3: Single primary action + mobile drawer button */}
         <div className="flex shrink-0 items-center gap-3">
-          <Link
-            href="/contact"
+          <button
+            type="button"
+            onClick={() => openPopup()}
             className="hidden shrink-0 whitespace-nowrap rounded-lg bg-[#0F4C3A] px-4 py-2 text-sm font-medium text-white transition-colors duration-150 hover:bg-[#0B3B2D] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F4C3A] sm:inline-flex"
           >
-            Book Site Visit
-          </Link>
+            Share Requirement
+          </button>
 
           <button
             type="button"
@@ -108,13 +111,16 @@ export default function SiteHeader() {
                 );
               })}
               <div className="pt-4">
-                <Link
-                  href="/contact"
-                  onClick={() => setMobileOpen(false)}
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMobileOpen(false);
+                    openPopup();
+                  }}
                   className="flex min-h-12 w-full items-center justify-center rounded-lg bg-[#0F4C3A] px-5 py-3 text-sm font-medium text-white transition-colors hover:bg-[#0B3B2D]"
                 >
-                  Book Site Visit
-                </Link>
+                  Share Property Requirement
+                </button>
               </div>
             </div>
           </motion.nav>
