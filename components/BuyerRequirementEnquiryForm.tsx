@@ -15,9 +15,9 @@ export default function BuyerRequirementEnquiryForm({
   return (
     <div
       data-source-page={sourcePage}
-      className="rounded-xl border border-slate-200 bg-white p-4 shadow-xs sm:p-5"
+      className="rounded-xl border border-slate-200 bg-white px-4 py-4 shadow-xs sm:px-5 sm:py-5"
     >
-      <TallyEmbedForm title="Noida Estate Property Form" initialHeight={360} />
+      <TallyEmbedForm title="Noida Estate Property Form" initialHeight={740} />
     </div>
   );
 }

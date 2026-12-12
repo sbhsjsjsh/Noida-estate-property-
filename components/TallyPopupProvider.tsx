@@ -101,18 +101,18 @@ export default function TallyPopupProvider({ children }: { children: ReactNode }
               exit={{ opacity: 0, y: 10, scale: 0.98 }}
               transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
               onClick={(e) => e.stopPropagation()}
-              className="relative max-h-[95dvh] w-full max-w-lg overflow-y-auto rounded-2xl border border-slate-200 bg-white px-4 pb-3 pt-10 shadow-2xl sm:px-5 sm:pb-4 sm:pt-10"
+              className="relative max-h-[96dvh] w-full max-w-lg overflow-y-auto rounded-2xl border border-slate-200 bg-white px-4 pb-5 pt-3 shadow-2xl sm:px-6 sm:pb-6 sm:pt-4"
             >
               <button
                 type="button"
                 onClick={closePopup}
                 aria-label="Close form popup"
-                className="absolute right-2.5 top-2.5 z-10 inline-flex h-8 w-8 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-600 transition-colors hover:bg-slate-100 hover:text-slate-950"
+                className="absolute right-3 top-3 z-20 inline-flex h-8 w-8 items-center justify-center rounded-lg border border-slate-200 bg-white/95 text-slate-600 transition-colors hover:bg-slate-100 hover:text-slate-950"
               >
                 <X className="h-4 w-4" />
               </button>
 
-              <TallyEmbedForm title="Noida Estate Property Form" initialHeight={360} />
+              <TallyEmbedForm title="Noida Estate Property Form" initialHeight={740} />
             </motion.div>
           </motion.div>
         )}
