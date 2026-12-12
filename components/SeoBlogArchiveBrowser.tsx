@@ -114,7 +114,7 @@ export default function SeoBlogArchiveBrowser({
                 setQuery(e.target.value);
                 setPage(1);
               }}
-              placeholder="Search 3,000 blogs (e.g., Sector 150, 3 BHK, RERA, stamp duty)..."
+              placeholder="Search 6,000 blogs (e.g., Sector 150, 3 BHK, RERA, stamp duty)..."
               aria-label="Search Noida Estate Property SEO blogs"
               className="min-h-11 w-full rounded-lg border border-slate-300 bg-white py-2.5 pl-10 pr-3.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#0F4C3A] focus:outline-none focus:ring-1 focus:ring-[#0F4C3A]"
             />

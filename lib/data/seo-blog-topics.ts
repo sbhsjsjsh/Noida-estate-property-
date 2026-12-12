@@ -1,4 +1,5 @@
 import type { BlogPost } from './blogs';
+import { HIGH_INTENT_BLOG_TOPICS_WAVE2 } from './seo-blog-topics-wave2';
 
 export type SeoBlogCategory = BlogPost['category'];
 
@@ -27,11 +28,11 @@ export interface HighIntentBlogTopic {
 }
 
 /**
- * 60 distinct high-search-intent editorial blog topics across 5 real estate categories.
- * Combined with 50 Noida micro-markets => 3,000 NEW SEO blog slugs under /blog/[slug].
+ * Wave 1: 60 distinct high-search-intent editorial blog topics across 5 real estate categories.
+ * Combined with Wave 2 (60 topics) and 50 Noida micro-markets => 6,000 SEO blog slugs under /blog/[slug].
  * Every page automatically includes "| Noida Estate Property" in both Meta Title and Meta Description.
  */
-export const HIGH_INTENT_BLOG_TOPICS: HighIntentBlogTopic[] = [
+export const HIGH_INTENT_BLOG_TOPICS_WAVE1: HighIntentBlogTopic[] = [
   // ── 1. BUYING GUIDES (12 topics × 50 markets = 600 slugs) ─────────────────
   {
     id: 'buy-2bhk-flats-guide',
@@ -941,4 +942,13 @@ export const HIGH_INTENT_BLOG_TOPICS: HighIntentBlogTopic[] = [
     proTip: 'Always run an independent lawyer title search and verify seller mortgage foreclosure terms.',
     readTime: '7 min read',
   },
+];
+
+/**
+ * Combined 120 high-search-intent editorial blog topics (60 Wave 1 + 60 Wave 2).
+ * Combined with 50 Noida micro-markets => 6,000 unique SEO blog slugs under /blog/[slug].
+ */
+export const HIGH_INTENT_BLOG_TOPICS: HighIntentBlogTopic[] = [
+  ...HIGH_INTENT_BLOG_TOPICS_WAVE1,
+  ...HIGH_INTENT_BLOG_TOPICS_WAVE2,
 ];
