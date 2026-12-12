@@ -9,8 +9,7 @@ import {
   type ReactNode,
 } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
-import { MessageSquareText, ShieldCheck, X } from 'lucide-react';
-import { fraunces } from '@/lib/fonts';
+import { MessageSquareText, X } from 'lucide-react';
 import TallyEmbedForm from '@/components/TallyEmbedForm';
 
 export interface TallyPopupOptions {
@@ -25,13 +24,6 @@ interface TallyPopupContextValue {
   closePopup: () => void;
 }
 
-const DEFAULT_OPTIONS: Required<TallyPopupOptions> = {
-  badge: 'Noida Estate Property · Free Buyer Matching',
-  heading: 'Share Your Noida Property Requirement',
-  subheading:
-    'Tell us your budget, preferred sector, and BHK configuration. We match verified options through vetted builders, local dealers & UP-RERA partners.',
-};
-
 const TallyPopupContext = createContext<TallyPopupContextValue>({
   isOpen: false,
   openPopup: () => {},
@@ -44,14 +36,8 @@ export function useTallyPopup(): TallyPopupContextValue {
 
 export default function TallyPopupProvider({ children }: { children: ReactNode }) {
   const [isOpen, setIsOpen] = useState(false);
-  const [options, setOptions] = useState<Required<TallyPopupOptions>>(DEFAULT_OPTIONS);
 
-  const openPopup = useCallback((custom?: TallyPopupOptions) => {
-    setOptions({
-      badge: custom?.badge || DEFAULT_OPTIONS.badge,
-      heading: custom?.heading || DEFAULT_OPTIONS.heading,
-      subheading: custom?.subheading || DEFAULT_OPTIONS.subheading,
-    });
+  const openPopup = useCallback(() => {
     setIsOpen(true);
   }, []);
 
@@ -82,7 +68,7 @@ export default function TallyPopupProvider({ children }: { children: ReactNode }
     <TallyPopupContext.Provider value={{ isOpen, openPopup, closePopup }}>
       {children}
 
-      {/* Persistent Mobile-Friendly Floating Pop-up CTA Button across every page */}
+      {/* Persistent Mobile-Friendly Floating Pop-up CTA Button */}
       <div className="fixed bottom-4 right-4 z-40 sm:bottom-6 sm:right-6">
         <button
           type="button"
@@ -95,71 +81,38 @@ export default function TallyPopupProvider({ children }: { children: ReactNode }
         </button>
       </div>
 
-      {/* Global Pop-up CTA Modal with Embedded Tally Form */}
+      {/* Compact Clean Pop-up Modal: Zero Extra Title/Description Chrome, Full Form View */}
       <AnimatePresence>
         {isOpen && (
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.18 }}
+            transition={{ duration: 0.16 }}
             role="dialog"
             aria-modal="true"
-            aria-labelledby="tally-popup-heading"
-            className="fixed inset-0 z-50 flex items-end justify-center bg-slate-950/60 p-0 backdrop-blur-xs sm:items-center sm:p-6"
+            aria-label="Noida Estate Property Enquiry Form"
+            className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 p-3 backdrop-blur-xs sm:p-5"
             onClick={closePopup}
           >
             <motion.div
-              initial={{ opacity: 0, y: 24, scale: 0.98 }}
+              initial={{ opacity: 0, y: 14, scale: 0.98 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: 16, scale: 0.98 }}
-              transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
+              exit={{ opacity: 0, y: 10, scale: 0.98 }}
+              transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
               onClick={(e) => e.stopPropagation()}
-              className="flex max-h-[92vh] w-full max-w-2xl flex-col overflow-hidden rounded-t-2xl border border-slate-200 bg-white shadow-2xl sm:rounded-2xl"
+              className="relative max-h-[95dvh] w-full max-w-lg overflow-y-auto rounded-2xl border border-slate-200 bg-white px-4 pb-3 pt-10 shadow-2xl sm:px-5 sm:pb-4 sm:pt-10"
             >
-              {/* Modal Header */}
-              <div className="flex items-start justify-between gap-4 border-b border-slate-200 bg-[#F8F9FA] px-5 py-4 sm:px-6 sm:py-5">
-                <div className="min-w-0">
-                  <p className="text-xs font-medium text-[#0F4C3A]">{options.badge}</p>
-                  <h2
-                    id="tally-popup-heading"
-                    className={`${fraunces.className} mt-1 text-xl font-semibold leading-snug text-slate-950 sm:text-2xl`}
-                  >
-                    {options.heading}
-                  </h2>
-                  <p className="mt-1 text-xs leading-relaxed text-slate-600 sm:text-sm">
-                    {options.subheading}
-                  </p>
-                </div>
-                <button
-                  type="button"
-                  onClick={closePopup}
-                  aria-label="Close requirement form popup"
-                  className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-600 transition-colors hover:bg-slate-100 hover:text-slate-950"
-                >
-                  <X className="h-5 w-5" />
-                </button>
-              </div>
+              <button
+                type="button"
+                onClick={closePopup}
+                aria-label="Close form popup"
+                className="absolute right-2.5 top-2.5 z-10 inline-flex h-8 w-8 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-600 transition-colors hover:bg-slate-100 hover:text-slate-950"
+              >
+                <X className="h-4 w-4" />
+              </button>
 
-              {/* Scrollable Embedded Tally Form */}
-              <div className="flex-1 overflow-y-auto px-4 py-4 sm:px-6 sm:py-5">
-                <TallyEmbedForm title={options.heading} minHeight={480} />
-              </div>
-
-              {/* Modal Footer Trust Note */}
-              <div className="flex items-center justify-between gap-3 border-t border-slate-200 bg-[#F8F9FA] px-5 py-3 text-xs text-slate-600 sm:px-6">
-                <span className="inline-flex items-center gap-1.5">
-                  <ShieldCheck className="h-3.5 w-3.5 shrink-0 text-[#0F4C3A]" />
-                  <span>Zero owned stock · Verified UP-RERA partners &amp; builders</span>
-                </span>
-                <button
-                  type="button"
-                  onClick={closePopup}
-                  className="shrink-0 font-medium text-slate-700 hover:text-slate-950"
-                >
-                  Close
-                </button>
-              </div>
+              <TallyEmbedForm title="Noida Estate Property Form" initialHeight={360} />
             </motion.div>
           </motion.div>
         )}

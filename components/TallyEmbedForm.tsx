@@ -16,17 +16,17 @@ declare global {
 
 interface TallyEmbedFormProps {
   title?: string;
-  minHeight?: number;
+  initialHeight?: number;
   className?: string;
 }
 
 export default function TallyEmbedForm({
-  title = 'Noida Estate Property Requirement Form',
-  minHeight = 480,
+  title = 'Noida Estate Property Form',
+  initialHeight = 360,
   className = '',
 }: TallyEmbedFormProps) {
   const [loaded, setLoaded] = useState(false);
-  const [frameHeight, setFrameHeight] = useState<number>(minHeight);
+  const [frameHeight, setFrameHeight] = useState<number>(initialHeight);
 
   useEffect(() => {
     const scriptSrc = 'https://tally.so/widgets/embed.js';
@@ -58,8 +58,8 @@ export default function TallyEmbedForm({
         if (raw && raw.event === 'Tally.FormLoaded') {
           setLoaded(true);
         }
-        if (raw && typeof raw.payload?.height === 'number' && raw.payload.height > 200) {
-          setFrameHeight(Math.max(minHeight, Math.ceil(raw.payload.height) + 16));
+        if (raw && typeof raw.payload?.height === 'number' && raw.payload.height > 120) {
+          setFrameHeight(Math.ceil(raw.payload.height));
         }
       } catch {
         // Ignore non-JSON postMessage payloads
@@ -70,17 +70,17 @@ export default function TallyEmbedForm({
     return () => {
       window.removeEventListener('message', handleMessage);
     };
-  }, [minHeight]);
+  }, []);
 
   return (
-    <div className={`relative w-full ${className}`}>
+    <div className={`relative w-full overflow-hidden ${className}`}>
       {!loaded && (
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-0 flex items-center justify-center gap-2 rounded-lg bg-[#F8F9FA]/90 py-10 text-xs font-medium text-slate-500"
+          className="pointer-events-none absolute inset-x-0 top-0 flex items-center justify-center gap-2 py-8 text-xs font-medium text-slate-500"
         >
           <Loader2 className="h-4 w-4 animate-spin text-[#0F4C3A]" />
-          <span>Loading property enquiry form…</span>
+          <span>Loading form…</span>
         </div>
       )}
       <iframe
@@ -89,9 +89,9 @@ export default function TallyEmbedForm({
         title={title}
         width="100%"
         height={frameHeight}
-        loading="lazy"
+        scrolling="no"
         onLoad={() => setLoaded(true)}
-        className="w-full border-0 bg-transparent"
+        className="block w-full overflow-hidden border-0 bg-transparent"
       />
     </div>
   );
