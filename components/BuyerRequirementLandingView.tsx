@@ -8,6 +8,7 @@ import {
 } from '@/lib/data/buyer-guides';
 import { LONGTAIL_BUYER_GUIDES } from '@/lib/data/longtail-buyer-guides';
 import { ULTRA_LOW_VOLUME_GUIDES } from '@/lib/data/ultra-low-volume-guides';
+import { NOIDA_KEYWORD_GUIDES } from '@/lib/data/noida-keyword-guides';
 import {
   buildAbsoluteUrl,
   getBreadcrumbJsonLd,
@@ -53,6 +54,7 @@ export default function BuyerRequirementLandingView({
     ...BUYER_REQUIREMENT_GUIDES,
     ...LONGTAIL_BUYER_GUIDES,
     ...ULTRA_LOW_VOLUME_GUIDES,
+    ...NOIDA_KEYWORD_GUIDES,
   ];
   const relatedGuides = guide.relatedGuideSlugs
     .map((slug) => allBuyerGuides.find((g) => g.slug === slug))

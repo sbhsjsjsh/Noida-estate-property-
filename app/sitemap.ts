@@ -7,6 +7,7 @@ import { SEO_LANDING_PAGES } from '@/lib/data/seo-pages';
 import { BUYER_REQUIREMENT_GUIDES } from '@/lib/data/buyer-guides';
 import { LONGTAIL_BUYER_GUIDES } from '@/lib/data/longtail-buyer-guides';
 import { ULTRA_LOW_VOLUME_GUIDES } from '@/lib/data/ultra-low-volume-guides';
+import { NOIDA_KEYWORD_GUIDES } from '@/lib/data/noida-keyword-guides';
 import { SEO_BLOG_ENTRIES } from '@/lib/data/seo-blog-catalog';
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -123,6 +124,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
     images: [`${siteUrl}${guide.publicImagePath}`],
   }));
 
+  const noidaKeywordGuideRoutes: MetadataRoute.Sitemap = NOIDA_KEYWORD_GUIDES.map((guide) => ({
+    url: buildAbsoluteUrl(guide.path),
+    lastModified: lastUpdated,
+    changeFrequency: 'weekly',
+    priority: 0.9,
+    images: [`${siteUrl}${guide.publicImagePath}`],
+  }));
+
   const programmaticSeoRoutes: MetadataRoute.Sitemap = SEO_LANDING_PAGES.map((page) => ({
     url: buildAbsoluteUrl(page.path),
     lastModified: lastUpdated,
@@ -144,6 +153,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...buyerGuideRoutes,
     ...longtailGuideRoutes,
     ...ultraLowVolumeRoutes,
+    ...noidaKeywordGuideRoutes,
     ...propertyRoutes,
     ...sectorRoutes,
     ...blogRoutes,
