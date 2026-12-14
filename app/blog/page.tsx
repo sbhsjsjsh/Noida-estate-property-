@@ -10,9 +10,9 @@ import SeoBlogArchiveBrowser from '@/components/SeoBlogArchiveBrowser';
 import LeadCaptureForm from '@/components/LeadCaptureForm';
 
 export const metadata: Metadata = buildPageMetadata({
-  title: 'Noida Real Estate Blog & 9,000+ Property Buyer Guides | Noida Estate Property',
+  title: 'Noida Real Estate Blog & 14,000+ Property Buyer Guides | Noida Estate Property',
   description:
-    'Read 9,000+ natural, high-intent Noida property blogs covering 2/3/4 BHK flats, duplexes, 2026 sector prices, UP-RERA & registry checklists | Noida Estate Property',
+    'Read 14,000+ natural, high-intent Noida property blogs covering 2/3/4 BHK flats, duplexes, 2026 sector prices, UP-RERA & registry checklists | Noida Estate Property',
   path: '/blog',
   keywords: [
     'Noida Estate Property blog',
@@ -68,7 +68,7 @@ export default function BlogIndexPage() {
           <h1
             className={`${fraunces.className} mt-4 max-w-3xl text-balance text-3xl font-semibold tracking-tight text-slate-950 sm:text-5xl`}
           >
-            Noida Estate Property Insights, Price Trends &amp; 9,000+ Buyer Blogs.
+            Noida Estate Property Insights, Price Trends &amp; 14,000+ Buyer Blogs.
           </h1>
           <p className="mt-3 max-w-2xl text-base leading-relaxed text-slate-600">
             Practical, high-intent research written for Noida homebuyers, NRIs, and families
@@ -91,10 +91,10 @@ export default function BlogIndexPage() {
         <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
           <div className="mb-6 max-w-2xl">
             <p className="text-xs font-medium text-[#0F4C3A]">
-              9,000 Sector-Specific Articles · 180 High-Intent Topics × 50 Noida Sectors
+              14,000 Sector-Specific Articles · 280 High-Intent Topics × 50 Noida Sectors
             </p>
             <h2 className={`${fraunces.className} mt-1 text-2xl font-semibold text-slate-950 sm:text-3xl`}>
-              Search Noida Estate Property’s Complete 9,000-Article Library
+              Search Noida Estate Property’s Complete 14,000-Article Library
             </h2>
           </div>
           <SeoBlogArchiveBrowser topics={archiveTopics} markets={archiveMarkets} />

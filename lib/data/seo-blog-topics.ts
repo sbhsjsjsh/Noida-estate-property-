@@ -1,6 +1,8 @@
 import type { BlogPost } from './blogs';
 import { HIGH_INTENT_BLOG_TOPICS_WAVE2 } from './seo-blog-topics-wave2';
 import { HIGH_INTENT_BLOG_TOPICS_WAVE3 } from './seo-blog-topics-wave3';
+import { HIGH_INTENT_BLOG_TOPICS_WAVE4A } from './seo-blog-topics-wave4a';
+import { HIGH_INTENT_BLOG_TOPICS_WAVE4B } from './seo-blog-topics-wave4b';
 
 export type SeoBlogCategory = BlogPost['category'];
 
@@ -25,6 +27,10 @@ export interface HighIntentBlogTopic {
   focusQuestion: string;
   /** Practical inspection tip specific to this high-intent search */
   proTip: string;
+  /** Optional topic-specific editorial context paragraph for non-repeating deep content */
+  uniqueContext?: string;
+  /** Optional topic-specific common buyer mistake to avoid */
+  uniqueBuyerMistake?: string;
   readTime: string;
 }
 
@@ -946,11 +952,13 @@ export const HIGH_INTENT_BLOG_TOPICS_WAVE1: HighIntentBlogTopic[] = [
 ];
 
 /**
- * Combined 180 high-search-intent editorial blog topics (60 Wave 1 + 60 Wave 2 + 60 Wave 3).
- * Combined with 50 Noida micro-markets => 9,000 unique SEO blog slugs under /blog/[slug].
+ * Combined 280 high-search-intent editorial blog topics (Waves 1–4: 60 + 60 + 60 + 100).
+ * Combined with 50 Noida micro-markets => 14,000 unique SEO blog slugs under /blog/[slug].
  */
 export const HIGH_INTENT_BLOG_TOPICS: HighIntentBlogTopic[] = [
   ...HIGH_INTENT_BLOG_TOPICS_WAVE1,
   ...HIGH_INTENT_BLOG_TOPICS_WAVE2,
   ...HIGH_INTENT_BLOG_TOPICS_WAVE3,
+  ...HIGH_INTENT_BLOG_TOPICS_WAVE4A,
+  ...HIGH_INTENT_BLOG_TOPICS_WAVE4B,
 ];
