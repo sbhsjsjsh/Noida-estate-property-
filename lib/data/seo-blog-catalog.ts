@@ -164,67 +164,111 @@ function buildArticleSections(
     m.buyerAdvice ??
     `Inspect shortlisted towers in ${short} during both morning rush hours and evening family hours so you see actual traffic, parking discipline, and RWA upkeep before committing a token.`;
 
-  const openingLead =
-    seed % 2 === 0
-      ? `Homebuyers searching for ${topic.keywordPrefix} ${place} usually want straight answers instead of recycled listing ads. With 2026 residential prices averaging ${m.avgRateSqFt} per sq.ft and typical ${topic.shortLabel.toLowerCase()} budgets clustering around ${metric}, understanding local ground reality along ${m.corridor} can easily save lakhs and prevent legal regret.`
-      : `Evaluating ${topic.keywordPrefix} ${place} works best when you combine hard pricing numbers with everyday livability checks. Across ${m.corridor}, ${place} draws ${m.buyerProfile.toLowerCase()}—and knowing ${topic.focusQuestion} puts you far ahead of typical weekend portal browsing.`;
+  const openingVariants = [
+    `Homebuyers searching for ${topic.keywordPrefix} ${place} usually want straight answers instead of recycled listing ads. With 2026 residential prices averaging ${m.avgRateSqFt} per sq.ft and typical ${topic.shortLabel.toLowerCase()} budgets clustering around ${metric}, understanding local ground reality along ${m.corridor} can easily save lakhs and prevent legal regret.`,
+    `Evaluating ${topic.keywordPrefix} ${place} works best when you combine hard pricing numbers with everyday livability checks. Across ${m.corridor}, ${place} draws ${m.buyerProfile.toLowerCase()}—and knowing ${topic.focusQuestion} puts you far ahead of typical weekend portal browsing.`,
+    `If you are researching ${topic.keywordPrefix} ${place}, focus first on real closing data rather than promotional banners. In ${short}, typical ${topic.shortLabel.toLowerCase()} budgets revolve around ${metric} (${m.avgRateSqFt} per sq.ft average), making it essential for ${topic.audience} to verify ${topic.focusQuestion}.`,
+    `Across ${m.corridor}, serious buyers looking into ${topic.keywordPrefix} ${place} consistently ask one question: ${topic.focusQuestion}. With ${m.appreciation3Yr} three-year price appreciation and ${m.rentalYield} rental yields shaping 2026 deals around ${metric}, careful micro-market due diligence pays off immediately.`,
+  ];
+  const openingLead = openingVariants[seed % openingVariants.length];
+
+  const section1HeadingMap: Record<HighIntentBlogTopic['angle'], string> = {
+    buying: `${topic.shortLabel} in ${place}: Practical 2026 Buyer Reality`,
+    duplex: `Luxury & Architectural Audit: ${topic.shortLabel} in ${place}`,
+    sector: `On-Ground Neighbourhood Review: ${topic.shortLabel} in ${place}`,
+    investment: `2026 Return & Risk Breakdown: ${topic.shortLabel} in ${place}`,
+    legal: `Compliance & Paperwork Essentials: ${topic.shortLabel} in ${place}`,
+  };
+
+  const subHeading1Map: Record<HighIntentBlogTopic['angle'], string> = {
+    buying: `Realistic Budget & All-Inclusive Cost in ${short}`,
+    duplex: `Space Efficiency, Specs & Luxury Ticket Benchmarks in ${short}`,
+    sector: `Everyday Livability, Pricing & Community Profile in ${short}`,
+    investment: `Capital Rates, Rental Yields & Liquidity Signals in ${short}`,
+    legal: `Statutory Charges, Circle Rates & Registry Realities in ${short}`,
+  };
+
+  const subHeading2Map: Record<HighIntentBlogTopic['angle'], string> = {
+    buying: `Commute Reach, Metro Access & Established Pockets`,
+    duplex: `Low-Density Surroundings, Landmarks & Access`,
+    sector: `Transit Connectivity, Key Landmarks & Society Mix`,
+    investment: `Tenant Catchment, Infrastructure & Demand Anchors`,
+    legal: `Local Authority Context, Societies & Title Hygiene`,
+  };
 
   const section1: BlogSection = {
-    heading: `Understanding ${topic.shortLabel} in ${place}: 2026 Ground Reality`,
+    heading: section1HeadingMap[topic.angle],
     paragraphs: [openingLead, m.sectorOverview],
     subSections: [
       {
-        subHeading: `Current Pricing & Budget Reality in ${short}`,
+        subHeading: subHeading1Map[topic.angle],
         paragraphs: [
-          `In 2026, benchmark transactions in ${place} sit around ${metric} (sector average ${m.avgRateSqFt} per sq.ft), supported by ${m.appreciation3Yr} three-year price appreciation and ${m.rentalYield} gross rental yields. Because headline per sq.ft quotes rarely include covered parking, PLC, club fees, or 8% UP stamp duty and registration, always calculate your true all-inclusive figure upfront.`,
+          `In 2026, benchmark transactions for ${topic.shortLabel.toLowerCase()} in ${place} sit around ${metric} (sector average ${m.avgRateSqFt} per sq.ft), backed by ${m.appreciation3Yr} three-year appreciation and ${m.rentalYield} gross rental yields. Because brochure quotes rarely reflect parking, PLC, club fees, or 8% UP stamp duty and registration, calculate your true all-inclusive figure before negotiating.`,
         ],
       },
       {
-        subHeading: `Daily Commute, Metro Access & Local Landmarks`,
+        subHeading: subHeading2Map[topic.angle],
         paragraphs: [
           `${commuteText} Key everyday anchors around ${short} include ${landmarksLine}, while residential options span ${societiesText}.`,
         ],
       },
     ],
     bullets: [
-      `Target audience fit: Best suited for ${topic.audience}.`,
+      `Ideal reader fit: Tailored for ${topic.audience}.`,
+      `Core decision lens: Evaluating ${topic.focusQuestion}.`,
       `Connectivity snapshot: ${m.nearestMetro} · ${m.dndDriveTime} to DND/Delhi · ${m.jewarDriveTime} to Jewar Airport.`,
-      `Local buyer tip: ${topic.proTip}`,
+      `On-site pro tip: ${topic.proTip}`,
     ],
   };
 
+  const section2HeadingMap: Record<HighIntentBlogTopic['angle'], string> = {
+    buying: `${short} 2026 Buying Benchmark & Configuration Table`,
+    duplex: `${short} Luxury Residence Formats & 2026 Price Matrix`,
+    sector: `${short} Key Connectivity & Residential Price Snapshot`,
+    investment: `${short} 2026 Investment Metrics & Yield Scorecard`,
+    legal: `${short} Statutory Costs, Taxes & Compliance Reference`,
+  };
+
   const section2: BlogSection = {
-    heading: `${short} 2026 Snapshot: Key Numbers & Comparison`,
+    heading: section2HeadingMap[topic.angle],
     paragraphs: [
-      `Before shortlisting site visits in ${place}, benchmark how ticket sizes, statutory fees, and transit times line up with your actual monthly comfort. Comparing these numbers side by side keeps negotiations grounded in real closing data rather than inflated asking quotes.`,
+      `Before locking site visits for ${topic.keywordPrefix} ${place}, benchmark how ticket sizes, statutory fees, and daily transit align with your financial comfort. Reviewing verified numbers side by side keeps discussions anchored in real registered deals instead of inflated asking quotes.`,
     ],
     table: buildComparisonTable(topic, m),
   };
 
+  const section3HeadingMap: Record<HighIntentBlogTopic['angle'], string> = {
+    buying: `Step-by-Step Verification Before Booking a Flat in ${place}`,
+    duplex: `Due Diligence & Title Checks for Luxury Homes in ${place}`,
+    sector: `Smart Local Inspection Tips Before Shifting to ${place}`,
+    investment: `Protecting Downside Risk When Investing in ${place}`,
+    legal: `UP-RERA, Registry & Authority Clearance Checklist in ${place}`,
+  };
+
   const section3: BlogSection = {
-    heading: `Legal Verification, UP-RERA & Smart Buying Steps in ${place}`,
+    heading: section3HeadingMap[topic.angle],
     paragraphs: [
-      `No matter how attractive a flat or duplex looks on a brochure, legal clarity protects your family’s capital. ${m.reraNote}`,
+      `Regardless of how compelling a brochure or broker quote sounds, legal clarity protects your capital. ${m.reraNote}`,
     ],
     subSections: [
       {
-        subHeading: `What to Inspect Before Paying Token Money in ${short}`,
+        subHeading: `Ground Checks to Complete Before Paying Earnest Money in ${short}`,
         paragraphs: [
-          `${adviceText} Always confirm Occupancy Certificate (OC) status on ready flats to capture 0% GST savings, verify executed tripartite sub-lease registry eligibility, and cross-check SBI, HDFC, or ICICI bank approval for the exact tower.`,
+          `${adviceText} Specifically for ${topic.shortLabel.toLowerCase()}, remember this rule: ${topic.proTip} Confirm tower Occupancy Certificate (OC) status on ready homes for 0% GST savings, verify open tripartite sub-lease registry eligibility, and cross-check SBI, HDFC, or ICICI bank approval.`,
         ],
       },
       {
-        subHeading: `How Noida Estate Property Helps Buyers Without Owned Stock Bias`,
+        subHeading: `Unbiased Buyer Matching via Noida Estate Property`,
         paragraphs: [
-          `Noida Estate Property does not own or push unsold developer inventory. Instead, when you share your budget, preferred configuration, and timeline, our advisory desk matches your requirement across vetted builders, active local dealers, and UP-RERA channel partners working inside ${place} and neighbouring ${m.corridor} sectors.`,
+          `Noida Estate Property holds zero unsold developer stock. Share your budget, preferred BHK or duplex layout, and timeline once to receive curated, legally screened matches across vetted builders, active local dealers, and UP-RERA channel partners working inside ${place} and neighbouring ${m.corridor} pockets.`,
         ],
       },
     ],
     bullets: [
-      `Verify 13-character UP-RERA registration or completed tower OC before any earnest cheque.`,
-      `Confirm zero pending Noida Authority / GNIDA land dues so flat registry stays open.`,
-      `Review last 3 months of society CAM bills, DG power-backup rates, and RWA transfer charges.`,
-      `Match verified ${short} options once through Noida Estate Property to avoid repetitive portal spam.`,
+      `Confirm 13-character UP-RERA registration or completed tower OC before any earnest cheque.`,
+      `Verify zero pending Noida Authority / GNIDA land dues so sub-lease registry stays active.`,
+      `Audit last 3 months of society CAM bills, DG power-backup tariffs, and RWA transfer rules.`,
+      `Use Noida Estate Property’s single-form matching for ${short} to avoid repetitive portal spam.`,
     ],
   };
 
@@ -239,7 +283,13 @@ function buildBlogPost(topic: HighIntentBlogTopic, m: NoidaMicroMarket): BlogPos
   const authorMeta = AUTHOR_ROSTER[topic.category];
   const metric = getTopicPriceMetric(topic, m);
 
-  const title = `${topic.titleStem} ${place} (2026): Prices, Checklist & Buyer Insights`;
+  const titleSuffixes = [
+    '(2026): Prices, Checklist & Buyer Insights',
+    '(2026 Guide): Rates, Risks & Smart Checks',
+    '— 2026 Ground Reality, Costs & Legal Tips',
+    '(2026): Complete Noida Buyer Breakdown',
+  ];
+  const title = `${topic.titleStem} ${place} ${titleSuffixes[seed % titleSuffixes.length]}`;
   // Both Meta Title and Meta Description MUST include "| Noida Estate Property" for navigational keyword targeting
   const seoTitle = `${topic.titleStem} ${short} ${NAVIGATIONAL_BRAND_SUFFIX}`;
   const seoDescription = `${topic.descLead} ${short}? Compare 2026 rates (${m.avgRateSqFt}/sq.ft), metro reach, UP-RERA & registry checks before buying ${NAVIGATIONAL_BRAND_SUFFIX}`;
@@ -261,7 +311,7 @@ function buildBlogPost(topic: HighIntentBlogTopic, m: NoidaMicroMarket): BlogPos
     readTime: topic.readTime,
     author: authorMeta.author,
     authorRole: authorMeta.authorRole,
-    excerpt: `Practical 2026 guide to ${topic.keywordPrefix} ${place}—covering realistic budgets (${metric}), connectivity near ${m.nearestMetro}, UP-RERA checks, and unbiased buyer matching.`,
+    excerpt: `Practical 2026 guide to ${topic.keywordPrefix} ${place}—covering realistic budgets (${metric}), ${topic.focusQuestion}, connectivity near ${m.nearestMetro}, and unbiased buyer matching.`,
     seoTitle,
     seoDescription,
     targetKeywords: [
@@ -276,9 +326,9 @@ function buildBlogPost(topic: HighIntentBlogTopic, m: NoidaMicroMarket): BlogPos
     imageAlt: `${topic.shortLabel} in ${place} — Noida Estate Property`,
     keyTakeaways: [
       `2026 benchmark for ${topic.shortLabel.toLowerCase()} in ${short}: ${metric} (avg. ${m.avgRateSqFt}/sq.ft).`,
+      `Core focus: ${topic.focusQuestion.charAt(0).toUpperCase()}${topic.focusQuestion.slice(1)}.`,
       `Transit & access: ${m.nearestMetro}, ${m.dndDriveTime} to DND, and ${m.jewarDriveTime} to Jewar Airport.`,
-      `Investment fundamentals: ${m.appreciation3Yr} 3-year appreciation with ${m.rentalYield} gross rental yields.`,
-      `Legal priority: ${topic.proTip}`,
+      `Buyer priority: ${topic.proTip}`,
     ],
     sections: buildArticleSections(topic, m, seed),
     faqs: [
@@ -287,8 +337,8 @@ function buildBlogPost(topic: HighIntentBlogTopic, m: NoidaMicroMarket): BlogPos
         answer: `In 2026, buyers targeting ${place} typically plan around ${metric} based on average sector rates of ${m.avgRateSqFt} per sq.ft, plus 8%–10% extra for UP stamp duty, registration, and society closing costs.`,
       },
       {
-        question: `What should I verify before paying a booking token in ${short}?`,
-        answer: `Verify UP-RERA registration or Occupancy Certificate (OC), confirm active sub-lease registry clearance with Noida Authority/GNIDA, check SBI/HDFC home loan approval, and inspect RWA maintenance dues in writing.`,
+        question: `What matters most regarding ${topic.focusQuestion} in ${short}?`,
+        answer: `${topic.proTip} In addition, verify UP-RERA registration or Occupancy Certificate (OC), confirm active sub-lease registry clearance with Noida Authority/GNIDA, and check SBI/HDFC home loan approval.`,
       },
       {
         question: `How does Noida Estate Property assist buyers looking in ${place}?`,
@@ -303,8 +353,8 @@ function buildBlogPost(topic: HighIntentBlogTopic, m: NoidaMicroMarket): BlogPos
 }
 
 /**
- * Lightweight 3,000-entry index for sitemap.xml and static param generation
- * without allocating 3,000 full article bodies in memory simultaneously.
+ * Lightweight 9,000-entry index for sitemap.xml and static param generation
+ * without allocating 9,000 full article bodies in memory simultaneously.
  */
 export const SEO_BLOG_ENTRIES: SeoBlogSitemapEntry[] = ALL_NOIDA_MICRO_MARKETS.flatMap((market) =>
   HIGH_INTENT_BLOG_TOPICS.map((topic) => {

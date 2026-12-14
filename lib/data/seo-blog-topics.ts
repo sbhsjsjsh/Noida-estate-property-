@@ -1,5 +1,6 @@
 import type { BlogPost } from './blogs';
 import { HIGH_INTENT_BLOG_TOPICS_WAVE2 } from './seo-blog-topics-wave2';
+import { HIGH_INTENT_BLOG_TOPICS_WAVE3 } from './seo-blog-topics-wave3';
 
 export type SeoBlogCategory = BlogPost['category'];
 
@@ -945,10 +946,11 @@ export const HIGH_INTENT_BLOG_TOPICS_WAVE1: HighIntentBlogTopic[] = [
 ];
 
 /**
- * Combined 120 high-search-intent editorial blog topics (60 Wave 1 + 60 Wave 2).
- * Combined with 50 Noida micro-markets => 6,000 unique SEO blog slugs under /blog/[slug].
+ * Combined 180 high-search-intent editorial blog topics (60 Wave 1 + 60 Wave 2 + 60 Wave 3).
+ * Combined with 50 Noida micro-markets => 9,000 unique SEO blog slugs under /blog/[slug].
  */
 export const HIGH_INTENT_BLOG_TOPICS: HighIntentBlogTopic[] = [
   ...HIGH_INTENT_BLOG_TOPICS_WAVE1,
   ...HIGH_INTENT_BLOG_TOPICS_WAVE2,
+  ...HIGH_INTENT_BLOG_TOPICS_WAVE3,
 ];
