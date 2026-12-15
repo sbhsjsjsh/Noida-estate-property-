@@ -222,6 +222,9 @@ function buildArticleSections(
       `Core decision lens: Evaluating ${topic.focusQuestion}.`,
       `Connectivity snapshot: ${m.nearestMetro} · ${m.dndDriveTime} to DND/Delhi · ${m.jewarDriveTime} to Jewar Airport.`,
       `On-site pro tip: ${topic.proTip}`,
+      ...(topic.relatedKeywords?.length
+        ? [`Related buyer checks in ${short}: ${topic.relatedKeywords.join(' · ')}.`]
+        : []),
     ],
   };
 
@@ -332,6 +335,7 @@ function buildBlogPost(topic: HighIntentBlogTopic, m: NoidaMicroMarket): BlogPos
       `${short} property rates 2026`,
       `${m.corridor} residential flats`,
       `${topic.shortLabel} ${m.shortName} Noida`,
+      ...(topic.relatedKeywords ?? []),
     ],
     image: SITE_IMAGES[m.imageKey],
     publicImagePath: m.publicImagePath,
@@ -374,8 +378,8 @@ function buildBlogPost(topic: HighIntentBlogTopic, m: NoidaMicroMarket): BlogPos
 }
 
 /**
- * Lightweight 14,000-entry index for sitemap.xml and static param generation
- * without allocating 14,000 full article bodies in memory simultaneously.
+ * Lightweight 24,000-entry index for sitemap.xml and static param generation
+ * without allocating 24,000 full article bodies in memory simultaneously.
  */
 export const SEO_BLOG_ENTRIES: SeoBlogSitemapEntry[] = ALL_NOIDA_MICRO_MARKETS.flatMap((market) =>
   HIGH_INTENT_BLOG_TOPICS.map((topic) => {
@@ -392,7 +396,7 @@ export const SEO_BLOG_ENTRIES: SeoBlogSitemapEntry[] = ALL_NOIDA_MICRO_MARKETS.f
 );
 
 /**
- * Resolve any of the 14,000 programmatic high-intent SEO blog slugs in O(1) time.
+ * Resolve any of the 24,000 programmatic high-intent SEO blog slugs in O(1) time.
  */
 export function getSeoBlogBySlug(slug: string): BlogPost | undefined {
   for (const market of ALL_NOIDA_MICRO_MARKETS) {
@@ -418,7 +422,7 @@ export interface RelatedSeoBlogLink {
 
 /**
  * Build contextual internal links (3 same-sector topics + 3 same-topic neighbouring sectors)
- * to strengthen crawl depth and topic clusters across all 14,000 SEO blog articles.
+ * to strengthen crawl depth and topic clusters across all 24,000 SEO blog articles.
  */
 export function getRelatedSeoBlogLinks(slug: string): RelatedSeoBlogLink[] {
   let matchedMarket: NoidaMicroMarket | undefined;
