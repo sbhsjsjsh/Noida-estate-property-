@@ -7,6 +7,10 @@ import { HIGH_INTENT_BLOG_TOPICS_WAVE5A } from './seo-blog-topics-wave5a';
 import { HIGH_INTENT_BLOG_TOPICS_WAVE5B } from './seo-blog-topics-wave5b';
 import { HIGH_INTENT_BLOG_TOPICS_WAVE5C } from './seo-blog-topics-wave5c';
 import { HIGH_INTENT_BLOG_TOPICS_WAVE5D } from './seo-blog-topics-wave5d';
+import { HIGH_INTENT_BLOG_TOPICS_WAVE6A } from './seo-blog-topics-wave6a';
+import { HIGH_INTENT_BLOG_TOPICS_WAVE6B } from './seo-blog-topics-wave6b';
+import { HIGH_INTENT_BLOG_TOPICS_WAVE6C } from './seo-blog-topics-wave6c';
+import { HIGH_INTENT_BLOG_TOPICS_WAVE6D } from './seo-blog-topics-wave6d';
 
 export type SeoBlogCategory = BlogPost['category'];
 
@@ -958,8 +962,8 @@ export const HIGH_INTENT_BLOG_TOPICS_WAVE1: HighIntentBlogTopic[] = [
 ];
 
 /**
- * Combined 480 high-search-intent editorial blog topics (Waves 1–5: 60 + 60 + 60 + 100 + 200).
- * Combined with 50 Noida micro-markets => 24,000 unique SEO blog slugs under /blog/[slug].
+ * Combined 680 high-search-intent editorial blog topics (Waves 1–6: 60 + 60 + 60 + 100 + 200 + 200).
+ * Combined with 50 Noida micro-markets => 34,000 unique SEO blog slugs under /blog/[slug].
  */
 export const HIGH_INTENT_BLOG_TOPICS: HighIntentBlogTopic[] = [
   ...HIGH_INTENT_BLOG_TOPICS_WAVE1,
@@ -971,4 +975,8 @@ export const HIGH_INTENT_BLOG_TOPICS: HighIntentBlogTopic[] = [
   ...HIGH_INTENT_BLOG_TOPICS_WAVE5B,
   ...HIGH_INTENT_BLOG_TOPICS_WAVE5C,
   ...HIGH_INTENT_BLOG_TOPICS_WAVE5D,
+  ...HIGH_INTENT_BLOG_TOPICS_WAVE6A,
+  ...HIGH_INTENT_BLOG_TOPICS_WAVE6B,
+  ...HIGH_INTENT_BLOG_TOPICS_WAVE6C,
+  ...HIGH_INTENT_BLOG_TOPICS_WAVE6D,
 ];
